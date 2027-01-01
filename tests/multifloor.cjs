@@ -48,12 +48,24 @@ if(upper.objects.find(o=>o.id==='up-stairs-down').h!==2.7||upper.objects.find(o=
 const byId=id=>upper.objects.find(o=>o.id===id);
 if(upper.objects.filter(o=>['beam','roof_brace'].includes(o.type)).some(o=>o.structureOpacity!==(o.type==='beam'?.12:.05)))throw Error('beam opacity');
 if(byId('up-atelier-wardrobe').rotation!==270||byId('up-atelier-drawers').rotation!==270||byId('up-child-glass').rotation!==270||!byId('up-child-loftbed').ladderLeft)throw Error('room-facing furniture');
+if(byId('up-child-glass').type!=='cube_shelf'||byId('up-child-cubes').type!=='glass_cabinet_drawers')throw Error('cabinet appearances not exchanged');
+if(byId('up-child-glass').w!==.78||byId('up-child-glass').d!==.60||byId('up-child-cubes').w!==1.55||byId('up-child-cubes').d!==.42)throw Error('cabinet dimensions changed');
+if(upper.objects.filter(o=>o.type==='triangle_wood_pendant').some(o=>o.lightTilt!==0||o.lightCone!==120))throw Error('bedside light not downward');
+if(['up-door-parents','up-door-child'].some(id=>byId(id).showMarker!==false)||['up-contact-parents','up-contact-child','up-bath-leak'].some(id=>byId(id).modelVisible!==false))throw Error('door/leak marker still overlays model');
 if(byId('up-child-glass').h!==1.3||byId('up-child-cubes').h!==2||byId('up-child-column').type!=='technical_chase'||byId('up-child-column').h!==2.28)throw Error('child room heights or technical chase');
 if(byId('up-atelier-cabinet').rotation!==180||byId('up-atelier-cabinet').curtainCoverage!==.25||byId('up-landing-rail'))throw Error('curtain or blocked stair passage');
 if(!byId('up-bath-shower').externalShowerScreen||!byId('up-bath-divider').asymmetricGlass||!byId('up-door-bath').centralGlass)throw Error('walk-in shower or bathroom door');
 if(byId('up-bath-dehumidifier').w!==.25||byId('up-bath-dehumidifier').d!==.15||byId('up-bath-dehumidifier').h!==.5||byId('up-child-astronaut').h!==.225||!byId('up-astronaut-shelf'))throw Error('appliance or astronaut dimensions');
 let parentDoor=byId('up-door-parents'),doorCfg={bindings:{[parentDoor.id]:'binary_sensor.mock_door'}},openDoor={states:{'binary_sensor.mock_door':{state:'on'}}},closedDoor={states:{'binary_sensor.mock_door':{state:'off'}}};
 if(!objectVisual(parentDoor,doorCfg,openDoor).on||objectVisual(parentDoor,doorCfg,closedDoor).on||objectVisual(parentDoor,doorCfg,{connected:false}).available)throw Error('live door state');
+let heat=byId('up-parent-radiator'),heatCfg={bindings:{[heat.id]:'climate.mock'}},heatRelay={...heat,stateEntity:'switch.mock_heat'},heatStates={states:{'climate.mock':{state:'heat',attributes:{hvac_action:'idle'}},'switch.mock_heat':{state:'off'}}};
+if(objectVisual(heatRelay,heatCfg,heatStates).on)throw Error('thermostat heat mode mistaken for active heating');
+heatStates.states['switch.mock_heat'].state='on';if(!objectVisual(heatRelay,heatCfg,heatStates).on)throw Error('heating relay ignored');heatStates.states['switch.mock_heat'].state='unavailable';if(objectVisual(heatRelay,heatCfg,heatStates).available)throw Error('unavailable relay represented as known');
+let dehum=byId('up-bath-dehumidifier'),dcfg={bindings:{[dehum.id]:'switch.mock_dehum'}},ds={states:{'switch.mock_dehum':{state:'on'}}};
+if(!objectVisual(dehum,dcfg,ds).on||layerKind(dehum)!=='state'||!motionTypes.has(dehum.type))throw Error('dehumidifier animation state');
+let dstate={[dehum.id]:objectVisual(dehum,dcfg,ds)};if(!fixedMotionStates(upper,dstate,0)[dehum.id].on||fixedMotionStates(upper,dstate,450)[dehum.id].on||!dstate[dehum.id].on)throw Error('fixed animation phases or mutated real state');
+let power={...dehum,visualThreshold:15},pcfg={bindings:{[dehum.id]:'sensor.mock_power'}};
+if(objectVisual(power,pcfg,{states:{'sensor.mock_power':{state:'14'}}}).on||!objectVisual(power,pcfg,{states:{'sensor.mock_power':{state:'15'}}}).on)throw Error('laundry power threshold');
 let vmc=byId('up-vmc'),vmcCfg={bindings:{[vmc.id]:'switch.mock_speed'}},low={states:{'switch.mock_speed':{state:'off'}}},high={states:{'switch.mock_speed':{state:'on'}}};
 if(objectVisual(vmc,vmcCfg,low).on||!objectVisual(vmc,vmcCfg,high).on||!actionFor('switch.mock_speed',low.states['switch.mock_speed'],'on'))throw Error('VMC two speeds');
 let sleeper=byId('up-parent-sleeper-left'),sleepCfg={bindings:{[sleeper.id]:'sensor.mock_phone'}};
@@ -70,6 +82,11 @@ let vmcCard=new RaptorHomeCardMultiTest();vmcCard.setConfig({project:upper,bindi
 if(vmcCard._vmcDock.style.display!=='flex'||vmcCard._vmcDock.children[0].children[1].children[1].textContent!=='Petite vitesse'||vmcCard._vmcDock.children[0].children[2].disabled)throw Error('VMC low bubble');
 vmcCard.hass={...high,callService:()=>{throw Error('unexpected automatic VMC command')}};vmcCard._draw();if(vmcCard._vmcDock.children[0].children[1].children[1].textContent!=='Grande vitesse')throw Error('VMC high bubble');
 vmcCard.hass={connected:false,states:high.states,callService:()=>{throw Error('disconnected command')}};vmcCard._draw();if(!vmcCard._vmcDock.children[0].children[2].disabled||vmcCard._vmcDock.children[0].children[1].children[1].textContent!=='Vitesse inconnue')throw Error('VMC unknown bubble safety');vmcCard.disconnectedCallback();
+let leakObj=byId('up-bath-leak'),leakCard=new RaptorHomeCardMultiTest();
+leakCard.setConfig({project:upper,bindings:{[leakObj.id]:'binary_sensor.mock_water',[parentDoor.id]:'binary_sensor.mock_door'},controls:true,renderMode:'3d'});leakCard.hass={states:{'binary_sensor.mock_water':{state:'on'},'binary_sensor.mock_door':{state:'on'}},callService:()=>{throw Error('unexpected automatic command')}};leakCard.isConnected=true;leakCard.connectedCallback();leakCard._draw();
+let wetBubble=leakCard._vmcDock.children.find(x=>x.className?.includes('leak-readout'));if(!wetBubble?.className.includes('wet')||wetBubble.children[1].textContent!=='Fuite détectée !'||leakCard._markers.children.some(x=>x.title?.startsWith(parentDoor.name)))throw Error('water alert or door marker');
+leakCard.hass={connected:false};leakCard._draw();let unknown=leakCard._vmcDock.children.find(x=>x.className?.includes('leak-readout'));if(!unknown.disabled||unknown.className.includes('wet')||!unknown.children[1].textContent.includes('État inconnu'))throw Error('water unavailable');
+leakCard.disconnectedCallback();
 class PrivateExisting extends HTMLElement{setConfig(c){this.config=c}set hass(h){this.h=h}getCardSize(){return 5}}
 customElements.define('raptor-home-design-v171',PrivateExisting);
 let legacy={type:'custom:raptor-home-design-v171',project:{fixedView:{format:'private-layout'}},bindings:{test:'light.mock'},controls:true,commandNotifications:true,ambiancePresets:[{name:'mock'}],wallIdle:{enabled:true}};

@@ -7,6 +7,11 @@ const context={console,document:{getElementById:id=>{if(!elements.has(id))elemen
 vm.createContext(context);vm.runInContext(src,context);vm.runInContext(`
 if(privateTest){if(floorIndex!==1)throw Error('private boot did not show upper floor');if(editorBoundObjects().length!==28)throw Error('private upper associations missing')}
 else{loadBuilding(apartmentMultiDemo());switchFloor(1);const lamps=model.objects.filter(o=>o.type==='stair_pendant');for(let o of lamps)o.entity='light.mock_stair';model.objects.find(o=>o.type==='vmc_unit').entity='switch.mock_vmc';model.objects.find(o=>o.type==='door_leaf').entity='binary_sensor.mock_door';render()}
+const leak=model.objects.find(o=>o.type==='leak_sensor');
+if(editorMarkers().some(o=>o.type==='leak_sensor'||o.id==='up-door-parents'||o.id==='up-door-child'))throw Error('door/leak markers still cover plan');
+let leakBubble=$('infoDock').children.find(o=>o.className?.includes('leak-card'));if(!leakBubble)throw Error('water alert bubble missing');
+leakBubble.onclick();if(!stateFor(leak).on||!$('infoDock').children.find(o=>o.className?.includes('leak-card')).className.includes('wet'))throw Error('leak simulation failed');
+$('infoDock').children.find(o=>o.className?.includes('leak-card')).onclick();simMode=false;render();
 const vmc=model.objects.find(o=>o.type==='vmc_unit');if(vmc.modelVisible!==false||renderObjectVisible(vmc,{}))throw Error('VMC mesh should be hidden');
 let markers=editorMarkers();if(!markers.length||markers.some(o=>o.type==='vmc_unit'))throw Error('appliance marker selection');
 if(new Set(markers.map(o=>o.entity||o.id)).size!==markers.length)throw Error('duplicate entity pins');

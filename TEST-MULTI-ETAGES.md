@@ -67,3 +67,9 @@ Le composant hôte transmet les états HA au niveau actif, sans émettre de serv
 - « Entités » liste tous les objets associés du niveau ; les petits repères sur le plan regroupent une même entité et respectent les marqueurs masqués. Le bouton « Masquer repères » laisse la géométrie seule.
 - La VMC du modèle de démonstration garde ses associations, sans appareil 3D visible. Sa fiche hors plan propose la petite/grande vitesse en simulation locale ; la carte HA utilise l'état réel et désactive la commande si indisponible ou en aperçu. Le RDC historique et ses commandes ne sont pas modifiés.
 - Test `node tests/overlay.cjs` : navigation, repères, liste, états locaux VMC, séparation des bulles. Le test accepte aussi un chemin HTML privé en argument, sans publier son contenu.
+
+## V4.2 — états visuels et finitions
+- L'apparence des deux rangements de la chambre enfant est échangée sans modifier leurs dimensions, positions ou identifiants. Les suspensions triangulaires sont orientées pointe vers le bas avec douille verticale et barre supérieure horizontale.
+- Les portes instrumentées de l'étage utilisent un vantail pivotant en 3D et en vue de secours 2D ; aucun marqueur de contact ne masque le vantail. Les capteurs de fuite masqués s'affichent en bulle hors de la maquette, avec état normal, alerte ou indisponible.
+- Le retour d'état de chauffe distinct prime sur la consigne du thermostat. Les appareils de lavage et le déshumidificateur partagent le même mouvement, à l'arrêt lorsque l'état est inactif ou inconnu. Pour les projets exportés en images fixes, le calque incliné alterne avec l'image de repos.
+- Tests de régression sur les états, l'absence de marqueur des portes, les alertes, le seuil de puissance et la conservation des associations. Aucun appel de service automatique.
