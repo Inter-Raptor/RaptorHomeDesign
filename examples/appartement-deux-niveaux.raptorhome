@@ -2351,6 +2351,51 @@
       "rotation": 0,
       "color": "#eeeae1",
       "elevation": 0
+    },
+    {
+      "id": "up-stair-light-1",
+      "type": "stair_pendant",
+      "name": "Suspension escalier 1",
+      "x": 0.46139,
+      "z": 5.39227,
+      "w": 0.1,
+      "d": 0.1,
+      "h": 0.62,
+      "rotation": 0,
+      "color": "#fff0cc",
+      "elevation": 4.17,
+      "lightRange": 2,
+      "sharedFixture": true
+    },
+    {
+      "id": "up-stair-light-2",
+      "type": "stair_pendant",
+      "name": "Suspension escalier 2",
+      "x": 0.46139,
+      "z": 6.40977,
+      "w": 0.1,
+      "d": 0.1,
+      "h": 0.89,
+      "rotation": 0,
+      "color": "#fff0cc",
+      "elevation": 3.9,
+      "lightRange": 2,
+      "sharedFixture": true
+    },
+    {
+      "id": "up-stair-light-3",
+      "type": "stair_pendant",
+      "name": "Suspension escalier 3",
+      "x": 1.54702,
+      "z": 6.95244,
+      "w": 0.1,
+      "d": 0.1,
+      "h": 0.44,
+      "rotation": 0,
+      "color": "#fff0cc",
+      "elevation": 4.35,
+      "lightRange": 2,
+      "sharedFixture": true
     }
   ],
   "wallThickness": {
@@ -2430,7 +2475,7 @@
               ]
             ],
             "color": "#c5b29b",
-            "wallColor": "#e9e3dc",
+            "wallColor": "#f1efea",
             "floorMaterial": "wood",
             "autoWalls": false
           },
@@ -2464,7 +2509,7 @@
               ]
             ],
             "color": "#c5b6a7",
-            "wallColor": "#a8c9c7",
+            "wallColor": "#87bcbc",
             "floorMaterial": "wood",
             "autoWalls": false
           },
@@ -2502,7 +2547,7 @@
               ]
             ],
             "color": "#c6b197",
-            "wallColor": "#a1b1bd",
+            "wallColor": "#a5b3c0",
             "floorMaterial": "wood",
             "autoWalls": false
           },
@@ -2539,9 +2584,9 @@
                 1.0
               ]
             ],
-            "color": "#b9b9b5",
-            "wallColor": "#aaa9a5",
-            "floorMaterial": "stone",
+            "color": "#94999b",
+            "wallColor": "#dddcd5",
+            "floorMaterial": "tile",
             "autoWalls": false
           },
           {
@@ -2598,7 +2643,7 @@
               ]
             ],
             "color": "#c9b18e",
-            "wallColor": "#dce0d4",
+            "wallColor": "#f2f0e9",
             "floorMaterial": "wood",
             "autoWalls": false
           }
@@ -2813,6 +2858,24 @@
             "z2": 5.01241,
             "height": 2.28,
             "thickness": 0.07
+          },
+          {
+            "id": "up-stair-west",
+            "x1": 0,
+            "z1": 5.01241,
+            "x2": 0,
+            "z2": 7.78001,
+            "height": 2.28,
+            "thickness": 0.35
+          },
+          {
+            "id": "up-stair-south",
+            "x1": 0,
+            "z1": 7.78001,
+            "x2": 1.08563,
+            "z2": 7.78001,
+            "height": 2.28,
+            "thickness": 0.35
           }
         ],
         "openings": [
@@ -2867,14 +2930,14 @@
           {
             "id": "up-atelier-wardrobe",
             "type": "wardrobe",
-            "name": "Atelier wardrobe",
+            "name": "Armoire blanche",
             "x": 0.27141,
             "z": 3.77784,
             "w": 0.9,
             "d": 0.55,
             "h": 2.0,
             "rotation": 90,
-            "color": "#eeece7",
+            "color": "#e6e5e0",
             "elevation": 0
           },
           {
@@ -2918,16 +2981,21 @@
           },
           {
             "id": "up-atelier-cabinet",
-            "type": "sideboard",
-            "name": "Atelier cabinet",
+            "type": "curtain_wardrobe",
+            "name": "Placard atelier pleine hauteur à rideau",
             "x": 0.99064,
             "z": 4.74107,
             "w": 1.99,
             "d": 0.46,
-            "h": 0.86,
+            "h": 2.28,
             "rotation": 0,
-            "color": "#e5e3df",
-            "elevation": 0
+            "color": "#e7e4dc",
+            "elevation": 0,
+            "parts": {
+              "frame": "#e5e3db",
+              "curtain": "#35343c",
+              "shelves": "#e7e4dc"
+            }
           },
           {
             "id": "up-elliptical",
@@ -2952,11 +3020,13 @@
             "d": 2,
             "h": 0.75,
             "rotation": 180,
-            "color": "#c5c6c3",
+            "color": "#42484a",
             "elevation": 0,
             "parts": {
-              "frame": "#8c8f91",
-              "blanket": "#97bec0"
+              "frame": "#30383b",
+              "linen": "#8c9295",
+              "head": "#343b3c",
+              "pillow": "#a7a9a7"
             }
           },
           {
@@ -3013,42 +3083,57 @@
           },
           {
             "id": "up-parent-low-storage",
-            "type": "sideboard",
-            "name": "Parent low storage",
+            "type": "slat_low_shelves",
+            "name": "Rangement ouvert sous rampant",
             "x": 5.67241,
             "z": -0.10223,
             "w": 4.33,
             "d": 0.53,
             "h": 0.49,
             "rotation": 0,
-            "color": "#e8e8e3",
-            "elevation": 0
+            "color": "#c39a6f",
+            "elevation": 0,
+            "parts": {
+              "wood": "#c39a6f",
+              "bins": "#626666"
+            }
           },
           {
             "id": "up-parent-right-wardrobe",
-            "type": "doublewardrobe",
-            "name": "Parent right wardrobe",
+            "type": "slat_wardrobe",
+            "name": "Dressing ouvert haut sous pente",
             "x": 7.55869,
             "z": 1.20017,
             "w": 2.08,
             "d": 0.54,
             "h": 1.75,
             "rotation": 90,
-            "color": "#e2e0dc",
-            "elevation": 0
+            "color": "#c5a376",
+            "elevation": 0,
+            "parts": {
+              "wood": "#c5a376",
+              "bins": "#717479",
+              "clothes": "#b0a7a5"
+            },
+            "slatSlope": true
           },
           {
             "id": "up-parent-left-wardrobe",
-            "type": "doublewardrobe",
-            "name": "Parent left wardrobe",
+            "type": "slat_wardrobe",
+            "name": "Dressing ouvert bas en tasseaux",
             "x": 3.75899,
             "z": 1.21373,
             "w": 2.08,
             "d": 0.53,
             "h": 1.3,
             "rotation": 270,
-            "color": "#e5e5e0",
-            "elevation": 0
+            "color": "#c5a376",
+            "elevation": 0,
+            "parts": {
+              "wood": "#c5a376",
+              "bins": "#717479",
+              "clothes": "#b0a7a5"
+            }
           },
           {
             "id": "up-parent-fan",
@@ -3091,28 +3176,33 @@
           },
           {
             "id": "up-child-loftbed",
-            "type": "loftbed",
-            "name": "Child loftbed",
+            "type": "loftbed_teal",
+            "name": "Lit surélevé bleu pétrole à échelle",
             "x": 6.26951,
             "z": 6.92531,
             "w": 0.9,
             "d": 1.95,
             "h": 1.55,
             "rotation": 90,
-            "color": "#be9c76",
-            "elevation": 0
+            "color": "#235967",
+            "elevation": 0,
+            "parts": {
+              "frame": "#20525f",
+              "rail": "#79c1d5",
+              "linen": "#7fa44a"
+            }
           },
           {
             "id": "up-child-glass",
-            "type": "glass_cabinet",
-            "name": "Child glass",
+            "type": "glass_cabinet_drawers",
+            "name": "Armoire vitrée bois avec tiroirs",
             "x": 7.49084,
             "z": 5.88067,
             "w": 0.78,
             "d": 0.6,
             "h": 1.46,
             "rotation": 90,
-            "color": "#dfdfdc",
+            "color": "#65594c",
             "elevation": 0
           },
           {
@@ -3125,8 +3215,11 @@
             "d": 0.42,
             "h": 0.8,
             "rotation": 0,
-            "color": "#e5e3db",
-            "elevation": 0
+            "color": "#59493d",
+            "elevation": 0,
+            "parts": {
+              "body": "#59493d"
+            }
           },
           {
             "id": "up-child-desk",
@@ -3143,15 +3236,15 @@
           },
           {
             "id": "up-child-bag",
-            "type": "punching_bag",
-            "name": "Child bag",
+            "type": "punchbag_standing",
+            "name": "Sac de frappe rouge sur socle",
             "x": 7.4637,
             "z": 6.72181,
             "w": 0.37,
             "d": 0.37,
             "h": 1.0,
             "rotation": 0,
-            "color": "#32383e",
+            "color": "#c44435",
             "elevation": 0.27
           },
           {
@@ -3203,34 +3296,47 @@
             "d": 0.8,
             "h": 0.55,
             "rotation": 0,
-            "color": "#e9e8e3",
-            "elevation": 0
+            "color": "#e7e5df",
+            "elevation": 0,
+            "parts": {
+              "apron": "#343535"
+            }
           },
           {
             "id": "up-bath-shower",
-            "type": "shower_corner",
-            "name": "Bath shower",
+            "type": "walkin_black_shower",
+            "name": "Douche italienne à parois quadrillées noires",
             "x": 4.70892,
             "z": 5.56864,
             "w": 0.9,
             "d": 0.9,
             "h": 2.05,
             "rotation": 0,
-            "color": "#c3d5d7",
-            "elevation": 0
+            "color": "#333638",
+            "elevation": 0,
+            "parts": {
+              "frame": "#252728",
+              "tray": "#434648",
+              "glass": "#bad0d0"
+            }
           },
           {
             "id": "up-bath-basin",
-            "type": "cornerbasin",
-            "name": "Bath basin",
+            "type": "bath_vessel_vanity",
+            "name": "Vasque blanche posée sur meuble bois",
             "x": 3.97612,
             "z": 5.31087,
             "w": 0.54,
             "d": 0.38,
             "h": 0.84,
             "rotation": 0,
-            "color": "#8e8c86",
-            "elevation": 0
+            "color": "#947151",
+            "elevation": 0,
+            "parts": {
+              "wood": "#987657",
+              "basin": "#f1f0eb",
+              "tap": "#343638"
+            }
           },
           {
             "id": "up-bath-toilet",
@@ -3247,29 +3353,37 @@
           },
           {
             "id": "up-bath-shelf-left",
-            "type": "shelf",
-            "name": "Bath shelf left",
+            "type": "bath_open_shelves",
+            "name": "Étagères ouvertes bois salle de bains",
             "x": 1.30275,
             "z": 7.02027,
             "w": 1.25,
             "d": 0.42,
             "h": 0.65,
             "rotation": 90,
-            "color": "#d1c7b9",
-            "elevation": 0
+            "color": "#bb8e5e",
+            "elevation": 0,
+            "parts": {
+              "wood": "#bb8e5e",
+              "baskets": "#999792"
+            }
           },
           {
             "id": "up-bath-shelf-bottom",
-            "type": "sideboard",
-            "name": "Bath shelf bottom",
+            "type": "bath_open_shelves",
+            "name": "Étagères ouvertes bois salle de bains",
             "x": 2.14412,
             "z": 7.59007,
             "w": 1.18,
             "d": 0.4,
             "h": 0.53,
             "rotation": 0,
-            "color": "#c7beb0",
-            "elevation": 0
+            "color": "#bb8e5e",
+            "elevation": 0,
+            "parts": {
+              "wood": "#bb8e5e",
+              "baskets": "#999792"
+            }
           },
           {
             "id": "up-bath-caisson",
@@ -3299,15 +3413,15 @@
           },
           {
             "id": "up-bath-divider",
-            "type": "glass_partition",
-            "name": "Bath divider",
+            "type": "industrial_glass",
+            "name": "Cloison vitrée noire",
             "x": 4.26109,
             "z": 5.55507,
             "w": 0.66,
             "d": 0.06,
             "h": 1.85,
             "rotation": 90,
-            "color": "#9dbfc7",
+            "color": "#303233",
             "elevation": 0
           },
           {
@@ -3460,14 +3574,14 @@
           {
             "id": "up-beam-south",
             "type": "beam",
-            "name": "Poutre continue 11 × 21 cm",
-            "x": 3.91505,
+            "name": "Poutre continue 11 × 21 cm — noire SDB",
+            "x": 3.134755,
             "z": 5.98921,
-            "w": 7.83,
+            "w": 4.09825,
             "d": 0.11,
             "h": 0.21,
             "rotation": 0,
-            "color": "#393735",
+            "color": "#302e2e",
             "elevation": 2.095
           },
           {
@@ -3498,29 +3612,33 @@
           },
           {
             "id": "up-landing-rail",
-            "type": "garden_railing",
-            "name": "Landing rail",
+            "type": "stair_oak_guard",
+            "name": "Garde-corps en bois du côté de l’arrivée",
             "x": 1.98127,
             "z": 5.51437,
             "w": 0.96,
             "d": 0.075,
             "h": 0.9,
             "rotation": 90,
-            "color": "#aa845d",
+            "color": "#b38b63",
             "elevation": 0
           },
           {
             "id": "up-stairs-down",
             "type": "stair_access",
-            "name": "Descendre au rez-de-chaussée",
-            "x": 1.57416,
-            "z": 5.54151,
-            "w": 0.9,
-            "d": 0.6,
-            "h": 0.04,
-            "rotation": 90,
-            "color": "#b38b63",
-            "elevation": 0
+            "name": "Escalier bois 15 marches, descente vers le RDC",
+            "x": 0.975,
+            "z": 6.425,
+            "w": 1.95,
+            "d": 2.71,
+            "h": 2.7,
+            "rotation": 0,
+            "color": "#b58a5d",
+            "elevation": 0,
+            "parts": {
+              "steps": "#b58a5d",
+              "risers": "#272627"
+            }
           },
           {
             "id": "up-door-atelier",
@@ -3592,15 +3710,15 @@
           },
           {
             "id": "up-door-bath",
-            "type": "door_leaf",
-            "name": "Door bath",
+            "type": "industrial_glass",
+            "name": "Porte vitrée noire de salle de bains",
             "x": 3.28403,
             "z": 5.54151,
             "w": 0.78,
             "d": 0.055,
             "h": 2.04,
             "rotation": -45,
-            "color": "#34383b",
+            "color": "#27292a",
             "elevation": 0,
             "showMarker": false
           },
@@ -3715,58 +3833,311 @@
           },
           {
             "id": "up-stair-light-1",
-            "type": "bulb",
-            "name": "Stair light 1",
+            "type": "stair_pendant",
+            "name": "Suspension escalier 1",
             "x": 0.46139,
             "z": 5.39227,
             "w": 0.1,
             "d": 0.1,
-            "h": 0.15,
+            "h": 0.62,
             "rotation": 0,
             "color": "#fff0cc",
-            "elevation": 1.65,
-            "lightRange": 2
+            "elevation": 1.47,
+            "lightRange": 2,
+            "sharedFixture": true
           },
           {
             "id": "up-stair-light-2",
-            "type": "bulb",
-            "name": "Stair light 2",
+            "type": "stair_pendant",
+            "name": "Suspension escalier 2",
             "x": 0.46139,
             "z": 6.40977,
             "w": 0.1,
             "d": 0.1,
-            "h": 0.15,
+            "h": 0.89,
             "rotation": 0,
             "color": "#fff0cc",
-            "elevation": 1.65,
-            "lightRange": 2
+            "elevation": 1.2,
+            "lightRange": 2,
+            "sharedFixture": true
           },
           {
             "id": "up-stair-light-3",
-            "type": "bulb",
-            "name": "Stair light 3",
+            "type": "stair_pendant",
+            "name": "Suspension escalier 3",
             "x": 1.54702,
             "z": 6.95244,
             "w": 0.1,
             "d": 0.1,
-            "h": 0.15,
+            "h": 0.44,
             "rotation": 0,
             "color": "#fff0cc",
             "elevation": 1.65,
-            "lightRange": 2
+            "lightRange": 2,
+            "sharedFixture": true
+          },
+          {
+            "id": "up-beam-south-stair",
+            "type": "beam",
+            "name": "Poutre continue 11 × 21 cm — bois peint clair",
+            "x": 0.54284,
+            "z": 5.98921,
+            "w": 1.0855800000000002,
+            "d": 0.11,
+            "h": 0.21,
+            "rotation": 0,
+            "color": "#e5e1da",
+            "elevation": 2.095
+          },
+          {
+            "id": "up-beam-south-child",
+            "type": "beam",
+            "name": "Poutre continue 11 × 21 cm — bois peint clair",
+            "x": 6.506965,
+            "z": 5.98921,
+            "w": 2.6461699999999997,
+            "d": 0.11,
+            "h": 0.21,
+            "rotation": 0,
+            "color": "#e4ded5",
+            "elevation": 2.095
           }
         ],
         "wallThickness": {
           "exterior": 0.35,
           "interior": 0.07
         },
-        "wallOptions": {},
+        "wallOptions": {
+          "up-child-north": "fullNegative",
+          "up-bath-door-wall": "fullNegative"
+        },
         "wallFinishes": {
-          "up-atelier-door-wall": {
+          "up-w-low": {
             "material": "paint",
-            "color": "#b7a3c8",
-            "accent": "#b7a3c8",
-            "face": "both"
+            "color": "#55416a",
+            "accent": "#55416a",
+            "face": "negative"
+          },
+          "up-w-mid": {
+            "material": "paint",
+            "color": "#55416a",
+            "accent": "#55416a",
+            "face": "negative"
+          },
+          "up-e-low": {
+            "material": "paint",
+            "color": "#344d4c",
+            "accent": "#344d4c",
+            "face": "positive"
+          },
+          "up-e-mid": {
+            "material": "paint",
+            "color": "#344d4c",
+            "accent": "#344d4c",
+            "face": "positive",
+            "to": 0.5201230477129375
+          },
+          "up-e-slope": {
+            "material": "paint",
+            "color": "#9daab9",
+            "accent": "#9daab9",
+            "face": "positive"
+          },
+          "up-child-south": {
+            "material": "paint",
+            "color": "#9daab9",
+            "accent": "#9daab9",
+            "face": "negative"
+          },
+          "up-atelier-parent-low": {
+            "material": "paint",
+            "color": "#55416a",
+            "accent": "#55416a",
+            "face": "positive",
+            "opposite": {
+              "material": "paint",
+              "color": "#88bdbb",
+              "accent": "#88bdbb",
+              "face": "negative"
+            }
+          },
+          "up-atelier-parent-mid": {
+            "material": "paint",
+            "color": "#f1eee8",
+            "accent": "#f1eee8",
+            "face": "positive",
+            "opposite": {
+              "material": "paint",
+              "color": "#88bdbb",
+              "accent": "#88bdbb",
+              "face": "negative"
+            }
+          },
+          "up-parents-door-wall": {
+            "material": "twoTone",
+            "color": "#f1eee7",
+            "accent": "#415b45",
+            "baseHeight": 1.03,
+            "face": "positive",
+            "opposite": {
+              "material": "paint",
+              "color": "#88bdbb",
+              "accent": "#88bdbb",
+              "face": "negative"
+            }
+          },
+          "up-atelier-door-wall": {
+            "material": "twoTone",
+            "color": "#f1eee7",
+            "accent": "#415b45",
+            "baseHeight": 1.03,
+            "face": "positive",
+            "opposite": {
+              "material": "paint",
+              "color": "#f1eee8",
+              "accent": "#f1eee8",
+              "face": "negative"
+            }
+          },
+          "up-atelier-return": {
+            "material": "paint",
+            "color": "#f1eee8",
+            "accent": "#f1eee8",
+            "face": "positive",
+            "opposite": {
+              "material": "twoTone",
+              "color": "#f1eee7",
+              "accent": "#415b45",
+              "baseHeight": 1.03,
+              "face": "negative"
+            }
+          },
+          "up-atelier-south": {
+            "material": "twoTone",
+            "color": "#f1eee7",
+            "accent": "#415b45",
+            "baseHeight": 1.03,
+            "face": "positive",
+            "opposite": {
+              "material": "paint",
+              "color": "#f1eee8",
+              "accent": "#f1eee8",
+              "face": "negative"
+            }
+          },
+          "up-child-north": {
+            "material": "paint",
+            "color": "#9daab9",
+            "accent": "#9daab9",
+            "face": "positive",
+            "opposite": {
+              "material": "botanical",
+              "color": "#36514c",
+              "accent": "#d5a99c",
+              "face": "negative"
+            }
+          },
+          "up-child-door-wall": {
+            "material": "twoTone",
+            "color": "#f1eee7",
+            "accent": "#415b45",
+            "baseHeight": 1.03,
+            "face": "positive",
+            "opposite": {
+              "material": "paint",
+              "color": "#9daab9",
+              "accent": "#9daab9",
+              "face": "negative"
+            }
+          },
+          "up-child-step": {
+            "material": "paint",
+            "color": "#9daab9",
+            "accent": "#9daab9",
+            "face": "positive",
+            "opposite": {
+              "material": "twoTone",
+              "color": "#f1eee7",
+              "accent": "#415b45",
+              "baseHeight": 1.03,
+              "face": "negative"
+            }
+          },
+          "up-child-bath": {
+            "material": "marble",
+            "color": "#c3c4c1",
+            "accent": "#e7e6e1",
+            "face": "positive",
+            "opposite": {
+              "material": "paint",
+              "color": "#9daab9",
+              "accent": "#9daab9",
+              "face": "negative"
+            }
+          },
+          "up-bath-north": {
+            "material": "marble",
+            "color": "#c3c4c1",
+            "accent": "#e7e6e1",
+            "face": "positive",
+            "opposite": {
+              "material": "twoTone",
+              "color": "#f1eee7",
+              "accent": "#415b45",
+              "baseHeight": 1.03,
+              "face": "negative"
+            }
+          },
+          "up-bath-door-wall": {
+            "material": "marble",
+            "color": "#c3c4c1",
+            "accent": "#e7e6e1",
+            "face": "positive",
+            "opposite": {
+              "material": "botanical",
+              "color": "#34352e",
+              "accent": "#bfa16b",
+              "face": "negative"
+            }
+          },
+          "up-bath-return": {
+            "material": "paint",
+            "color": "#647c65",
+            "accent": "#647c65",
+            "face": "positive",
+            "opposite": {
+              "material": "twoTone",
+              "color": "#f1eee7",
+              "accent": "#415b45",
+              "baseHeight": 1.03,
+              "face": "negative"
+            }
+          },
+          "up-bath-west": {
+            "material": "paint",
+            "color": "#647c65",
+            "accent": "#647c65",
+            "face": "negative"
+          },
+          "up-bath-south": {
+            "material": "paint",
+            "color": "#647c65",
+            "accent": "#647c65",
+            "face": "negative"
+          },
+          "up-stair-west": {
+            "material": "twoTone",
+            "color": "#f1eee7",
+            "accent": "#415b45",
+            "baseHeight": 1.03,
+            "face": "negative"
+          },
+          "up-stair-south": {
+            "material": "twoTone",
+            "color": "#f1eee7",
+            "accent": "#415b45",
+            "baseHeight": 1.03,
+            "face": "negative"
           }
         },
         "ghostWindows": true

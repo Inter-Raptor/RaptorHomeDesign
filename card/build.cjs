@@ -21,7 +21,7 @@ ${engine}
 textureRequestRender=onChange;
 return {
  draw(project,states,view){if(!gl||gl.isContextLost?.()===true)return false;model={...project,ghostWindows:view.ghostWindows??project.ghostWindows};simStates=states;angle=view.angle;zoom=view.zoom;nightMode=view.night;daylight=view.daylight??(view.night?0:100);fullWalls=view.fullWalls;return draw3d()},
- project(o){if(!frame3)return null;if(o.type==='shutter'&&o.windowId)o=shutterAlignment(o)?.object||o;const f=frame3,x=o.x-f.b.x,z=o.z-f.b.z,d=x*Math.sin(angle)+z*Math.cos(angle),y=elev(o)+o.h*.6;return{x:(f.w/2+(x*Math.cos(angle)-z*Math.sin(angle))*f.scale)/f.dpr,y:(f.h/2-((y*Math.cos(f.pitch)-d*Math.sin(f.pitch))*f.scale-f.h*.10))/f.dpr}},
+ project(o){if(!frame3)return null;if(o.type==='shutter'&&o.windowId)o=shutterAlignment(o)?.object||o;const f=frame3,x=o.x-f.b.x,z=o.z-f.b.z,d=x*Math.sin(angle)+z*Math.cos(angle),y=o.type==='stair_access'?0:elev(o)+o.h*.6;return{x:(f.w/2+(x*Math.cos(angle)-z*Math.sin(angle))*f.scale)/f.dpr,y:(f.h/2-((y*Math.cos(f.pitch)-d*Math.sin(f.pitch))*f.scale-f.h*(f.shift??.10)))/f.dpr}},
  dispose(){disposeTextures();if(gl){gl.deleteBuffer(buffer);gl.deleteProgram(program)}}
 };
 }

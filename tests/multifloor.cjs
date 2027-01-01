@@ -19,7 +19,7 @@ const demo=apartmentMultiDemo(),upper=demo.additionalFloors[0].project;
 if(!validBuilding(building)||!validBuilding(demo)||JSON.stringify(demo)!==JSON.stringify(building))throw Error('building schema or saved example mismatch');
 for(let k of Object.keys(rdc))if(k!=='objects'&&JSON.stringify(rdc[k])!==JSON.stringify(demo[k]))throw Error('RDC properties changed: '+k);
 if(JSON.stringify(rdc.objects)!==JSON.stringify(demo.objects.slice(0,131)))throw Error('RDC objects changed');
-if(demo.objects.length!==133||upper.objects.length!==66||upper.rooms.length!==5||upper.objects.filter(o=>o.type==='roof_window').length!==2)throw Error('wrong upper/RDC counts');
+if(demo.objects.length!==136||upper.objects.length!==68||upper.rooms.length!==5||upper.objects.filter(o=>o.type==='roof_window').length!==2)throw Error('wrong upper/RDC counts');
 for(let p of [demo,upper])for(let o of p.objects)if(o.entity||o.texture||o.presenceEntities?.length||o.controlEntities?.length||o.lockEntity)throw Error('private data embedded');
 if(upper.rooms.some(r=>roomContains(r,.6,6.65)))throw Error('floor covers stair void');
 if(upper.rooms.some(r=>!outlineValid(r))||!upper.walls.some(w=>w.heightStart&&w.heightEnd))throw Error('roof profiles missing');
@@ -37,7 +37,14 @@ if(cfg.additionalFloors.length!==2||f.bindings[phone.id]!=='sensor.mock_charge')
 let hs={connected:true,states:{'sensor.mock_charge':{state:'charging'},'binary_sensor.mock_water':{state:'on'}}};
 if(!objectVisual(phone,f,hs).on||objectVisual(phone,{bindings:{}},hs).on||!objectVisual(leak,f,hs).on||actionFor('binary_sensor.mock_water',hs.states['binary_sensor.mock_water'],'off')!==null)throw Error('sensor or charging state invalid');
 if(renderObjectVisible(phone,{})||!renderObjectVisible(phone,{[phone.id]:{on:true}}))throw Error('phone visibility invalid');
-let empty=cleanConfig({project:fresh(false)});importBuilding(empty,demo);if(empty.project.objects.length!==133||empty.additionalFloors.length!==1||!empty.additionalFloors[0].project.rooms[0].outline)throw Error('new full building import failed');
+let empty=cleanConfig({project:fresh(false)});importBuilding(empty,demo);if(empty.project.objects.length!==136||empty.additionalFloors.length!==1||!empty.additionalFloors[0].project.rooms[0].outline)throw Error('new full building import failed');
+let shared=empty.project.objects.find(o=>o.sharedFixture),upperShared=empty.additionalFloors[0].project.objects.find(o=>o.id===shared.id);
+if(!upperShared?.sharedFixture||Math.abs(shared.elevation-upperShared.elevation-2.7)>1e-8)throw Error('shared stair fixture elevations');
+setFloorBinding(empty,empty.additionalFloors[0],upperShared,'light.mock_stair');
+if(empty.bindings[shared.id]!=='light.mock_stair'||empty.additionalFloors[0].bindings[shared.id]!=='light.mock_stair')throw Error('association not shared');
+setFloorBinding(empty,empty,shared,'');if(empty.bindings[shared.id]||empty.additionalFloors[0].bindings[shared.id])throw Error('shared binding deletion');
+if(upper.objects.find(o=>o.id==='up-beam-south').color!=='#302e2e'||upper.objects.find(o=>o.id==='up-beam-south-child').color==='#302e2e')throw Error('bath-only dark beam');
+if(upper.objects.find(o=>o.id==='up-stairs-down').h!==2.7||upper.objects.find(o=>o.id==='up-atelier-cabinet').type!=='curtain_wardrobe')throw Error('upstairs stair or furniture missing');
 let card=new RaptorHomeCardMultiTest();card.setConfig(cfg);card.hass={...hs,callService:()=>{throw Error('unexpected HA command')}};card.isConnected=true;card.connectedCallback();card._selectFloor(1);card._draw();if(card._config.floorName!=='Étage mansardé')throw Error('floor navigation');card._selectFloor(0);if(JSON.stringify(card._config.bindings)!==binding)throw Error('RDC bindings changed on navigation');card.disconnectedCallback();
 
 class PrivateExisting extends HTMLElement{setConfig(c){this.config=c}set hass(h){this.h=h}getCardSize(){return 5}}

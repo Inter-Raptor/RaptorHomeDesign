@@ -41,3 +41,10 @@ floors:
 ```
 
 Le composant hôte transmet les états HA au niveau actif, sans émettre de service. Les cartes des niveaux déjà visités restent montées et leur configuration n'est pas réécrite pendant la navigation.
+
+### Révision visuelle 2 — mobilier et escalier
+- Douze modèles réutilisables supplémentaires : rangements ouverts en tasseaux, placard pleine hauteur avec rideau, lit surélevé, vasque à poser, douche verrière, étagères ouvertes, suspensions, etc.
+- Escalier descendant à 15 marches, même géométrie que le RDC et dénivelé de 2,70 m ; trémie sans plancher. Poutre sud continue avec finition noire uniquement dans la salle de bains, claire dans la chambre attenante.
+- Revêtements génériques procéduraux (peinture bicolore, carreaux effet marbre, motifs de feuillage), sans texture de photographie.
+- Les trois suspensions sont représentées sur les deux niveaux avec les mêmes identifiants génériques et une hauteur relative différente. Dans une carte multi-étages compatible, l'association d'une suspension est synchronisée entre les niveaux ; aucune commande automatique n'est envoyée. L'import qui conserve un RDC existant ne modifie toujours pas le RDC et ne crée pas ces objets à l'intérieur d'une ancienne carte privée.
+- Le modèle historique du RDC reste inchangé. Le nouvel exemple combiné ajoute exclusivement les deux détecteurs précédents et les trois suspensions. Les motifs et certains détails non cotés restent des approximations à valider visuellement.
