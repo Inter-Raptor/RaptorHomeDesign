@@ -2355,9 +2355,9 @@
     {
       "id": "up-stair-light-1",
       "type": "stair_pendant",
-      "name": "Suspension escalier 1",
-      "x": 0.46139,
-      "z": 5.39227,
+      "name": "Lustre escalier — ampoule 1",
+      "x": 0.49,
+      "z": 6.27,
       "w": 0.1,
       "d": 0.1,
       "h": 0.62,
@@ -2370,9 +2370,9 @@
     {
       "id": "up-stair-light-2",
       "type": "stair_pendant",
-      "name": "Suspension escalier 2",
-      "x": 0.46139,
-      "z": 6.40977,
+      "name": "Lustre escalier — ampoule 2",
+      "x": 0.6,
+      "z": 6.27,
       "w": 0.1,
       "d": 0.1,
       "h": 0.89,
@@ -2385,9 +2385,9 @@
     {
       "id": "up-stair-light-3",
       "type": "stair_pendant",
-      "name": "Suspension escalier 3",
-      "x": 1.54702,
-      "z": 6.95244,
+      "name": "Lustre escalier — ampoule 3",
+      "x": 0.545,
+      "z": 6.38,
       "w": 0.1,
       "d": 0.1,
       "h": 0.44,
@@ -2395,7 +2395,8 @@
       "color": "#fff0cc",
       "elevation": 4.35,
       "lightRange": 2,
-      "sharedFixture": true
+      "sharedFixture": true,
+      "pendantCanopy": true
     }
   ],
   "wallThickness": {
@@ -2936,7 +2937,7 @@
             "w": 0.9,
             "d": 0.55,
             "h": 2.0,
-            "rotation": 90,
+            "rotation": 270,
             "color": "#e6e5e0",
             "elevation": 0
           },
@@ -2962,7 +2963,7 @@
             "w": 0.52,
             "d": 0.4,
             "h": 0.75,
-            "rotation": 90,
+            "rotation": 270,
             "color": "#e6e0d9",
             "elevation": 0
           },
@@ -2988,14 +2989,15 @@
             "w": 1.99,
             "d": 0.46,
             "h": 2.28,
-            "rotation": 0,
+            "rotation": 180,
             "color": "#e7e4dc",
             "elevation": 0,
             "parts": {
               "frame": "#e5e3db",
               "curtain": "#35343c",
               "shelves": "#e7e4dc"
-            }
+            },
+            "curtainCoverage": 0.25
           },
           {
             "id": "up-elliptical",
@@ -3190,30 +3192,31 @@
               "frame": "#20525f",
               "rail": "#79c1d5",
               "linen": "#7fa44a"
-            }
+            },
+            "ladderLeft": true
           },
           {
             "id": "up-child-glass",
             "type": "glass_cabinet_drawers",
-            "name": "Armoire vitrée bois avec tiroirs",
+            "name": "Armoire vitrée bois avec tiroirs — H 2 m",
             "x": 7.49084,
             "z": 5.88067,
             "w": 0.78,
             "d": 0.6,
-            "h": 1.46,
-            "rotation": 90,
+            "h": 2.0,
+            "rotation": 270,
             "color": "#65594c",
             "elevation": 0
           },
           {
             "id": "up-child-cubes",
             "type": "cube_shelf",
-            "name": "Child cubes",
+            "name": "Meuble à casiers — H 1,30 m",
             "x": 6.28308,
             "z": 4.10344,
             "w": 1.55,
             "d": 0.42,
-            "h": 0.8,
+            "h": 1.3,
             "rotation": 0,
             "color": "#59493d",
             "elevation": 0,
@@ -3249,15 +3252,15 @@
           },
           {
             "id": "up-child-column",
-            "type": "wardrobe",
-            "name": "Child column",
+            "type": "technical_chase",
+            "name": "Caisson technique 46 × 53 cm pleine hauteur",
             "x": 7.55869,
             "z": 4.06274,
             "w": 0.46,
             "d": 0.53,
-            "h": 2.1,
+            "h": 2.28,
             "rotation": 90,
-            "color": "#ecebe5",
+            "color": "#a5b3c0",
             "elevation": 0
           },
           {
@@ -3305,7 +3308,7 @@
           {
             "id": "up-bath-shower",
             "type": "walkin_black_shower",
-            "name": "Douche italienne à parois quadrillées noires",
+            "name": "Douche italienne ouverte sans porte",
             "x": 4.70892,
             "z": 5.56864,
             "w": 0.9,
@@ -3318,7 +3321,8 @@
               "frame": "#252728",
               "tray": "#434648",
               "glass": "#bad0d0"
-            }
+            },
+            "externalShowerScreen": true
           },
           {
             "id": "up-bath-basin",
@@ -3414,15 +3418,16 @@
           {
             "id": "up-bath-divider",
             "type": "industrial_glass",
-            "name": "Cloison vitrée noire",
+            "name": "Unique paroi fixe de douche, vitrage noir",
             "x": 4.26109,
             "z": 5.55507,
             "w": 0.66,
             "d": 0.06,
-            "h": 1.85,
+            "h": 2.0,
             "rotation": 90,
             "color": "#303233",
-            "elevation": 0
+            "elevation": 0,
+            "asymmetricGlass": true
           },
           {
             "id": "up-bath-dehumidifier",
@@ -3569,7 +3574,8 @@
             "h": 0.21,
             "rotation": 0,
             "color": "#eeeae4",
-            "elevation": 2.095
+            "elevation": 2.095,
+            "structureOpacity": 0.25
           },
           {
             "id": "up-beam-south",
@@ -3582,7 +3588,8 @@
             "h": 0.21,
             "rotation": 0,
             "color": "#302e2e",
-            "elevation": 2.095
+            "elevation": 2.095,
+            "structureOpacity": 0.25
           },
           {
             "id": "up-brace-north",
@@ -3595,7 +3602,8 @@
             "h": 1.58,
             "rotation": 0,
             "color": "#f0ede8",
-            "elevation": 0.54
+            "elevation": 0.54,
+            "structureOpacity": 0.25
           },
           {
             "id": "up-brace-south",
@@ -3608,20 +3616,8 @@
             "h": 1.354,
             "rotation": 180,
             "color": "#3c3734",
-            "elevation": 0.74
-          },
-          {
-            "id": "up-landing-rail",
-            "type": "stair_oak_guard",
-            "name": "Garde-corps en bois du côté de l’arrivée",
-            "x": 1.98127,
-            "z": 5.51437,
-            "w": 0.96,
-            "d": 0.075,
-            "h": 0.9,
-            "rotation": 90,
-            "color": "#b38b63",
-            "elevation": 0
+            "elevation": 0.74,
+            "structureOpacity": 0.25
           },
           {
             "id": "up-stairs-down",
@@ -3720,7 +3716,8 @@
             "rotation": -45,
             "color": "#27292a",
             "elevation": 0,
-            "showMarker": false
+            "showMarker": false,
+            "centralGlass": true
           },
           {
             "id": "up-spot-atelier",
@@ -3834,9 +3831,9 @@
           {
             "id": "up-stair-light-1",
             "type": "stair_pendant",
-            "name": "Suspension escalier 1",
-            "x": 0.46139,
-            "z": 5.39227,
+            "name": "Lustre escalier — ampoule 1",
+            "x": 0.49,
+            "z": 6.27,
             "w": 0.1,
             "d": 0.1,
             "h": 0.62,
@@ -3849,9 +3846,9 @@
           {
             "id": "up-stair-light-2",
             "type": "stair_pendant",
-            "name": "Suspension escalier 2",
-            "x": 0.46139,
-            "z": 6.40977,
+            "name": "Lustre escalier — ampoule 2",
+            "x": 0.6,
+            "z": 6.27,
             "w": 0.1,
             "d": 0.1,
             "h": 0.89,
@@ -3864,9 +3861,9 @@
           {
             "id": "up-stair-light-3",
             "type": "stair_pendant",
-            "name": "Suspension escalier 3",
-            "x": 1.54702,
-            "z": 6.95244,
+            "name": "Lustre escalier — ampoule 3",
+            "x": 0.545,
+            "z": 6.38,
             "w": 0.1,
             "d": 0.1,
             "h": 0.44,
@@ -3874,7 +3871,8 @@
             "color": "#fff0cc",
             "elevation": 1.65,
             "lightRange": 2,
-            "sharedFixture": true
+            "sharedFixture": true,
+            "pendantCanopy": true
           },
           {
             "id": "up-beam-south-stair",
@@ -3887,7 +3885,8 @@
             "h": 0.21,
             "rotation": 0,
             "color": "#e5e1da",
-            "elevation": 2.095
+            "elevation": 2.095,
+            "structureOpacity": 0.25
           },
           {
             "id": "up-beam-south-child",
@@ -3900,7 +3899,233 @@
             "h": 0.21,
             "rotation": 0,
             "color": "#e4ded5",
-            "elevation": 2.095
+            "elevation": 2.095,
+            "structureOpacity": 0.25
+          },
+          {
+            "id": "up-stair-frame-01",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 1",
+            "x": 0.194,
+            "z": 5.3,
+            "w": 0.26,
+            "d": 0.025,
+            "h": 0.23,
+            "rotation": 270,
+            "color": "#302d27",
+            "elevation": 1.63,
+            "mountWallId": "up-stair-west",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-02",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 2",
+            "x": 0.194,
+            "z": 5.65,
+            "w": 0.32,
+            "d": 0.025,
+            "h": 0.41,
+            "rotation": 270,
+            "color": "#9b7955",
+            "elevation": 1.23,
+            "mountWallId": "up-stair-west",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-03",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 3",
+            "x": 0.194,
+            "z": 5.7,
+            "w": 0.22,
+            "d": 0.025,
+            "h": 0.21,
+            "rotation": 270,
+            "color": "#3b3730",
+            "elevation": 1.8,
+            "mountWallId": "up-stair-west",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-04",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 4",
+            "x": 0.194,
+            "z": 6.02,
+            "w": 0.21,
+            "d": 0.025,
+            "h": 0.27,
+            "rotation": 270,
+            "color": "#302e27",
+            "elevation": 1.57,
+            "mountWallId": "up-stair-west",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-05",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 5",
+            "x": 0.194,
+            "z": 6.13,
+            "w": 0.3,
+            "d": 0.025,
+            "h": 0.23,
+            "rotation": 270,
+            "color": "#af8f69",
+            "elevation": 1.15,
+            "mountWallId": "up-stair-west",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-06",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 6",
+            "x": 0.194,
+            "z": 6.39,
+            "w": 0.32,
+            "d": 0.025,
+            "h": 0.37,
+            "rotation": 270,
+            "color": "#77634f",
+            "elevation": 1.78,
+            "mountWallId": "up-stair-west",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-07",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 7",
+            "x": 0.194,
+            "z": 6.48,
+            "w": 0.21,
+            "d": 0.025,
+            "h": 0.28,
+            "rotation": 270,
+            "color": "#40352d",
+            "elevation": 1.36,
+            "mountWallId": "up-stair-west",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-08",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 8",
+            "x": 0.194,
+            "z": 6.83,
+            "w": 0.26,
+            "d": 0.025,
+            "h": 0.27,
+            "rotation": 270,
+            "color": "#352f2a",
+            "elevation": 1.14,
+            "mountWallId": "up-stair-west",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-09",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 9",
+            "x": 0.194,
+            "z": 6.91,
+            "w": 0.37,
+            "d": 0.025,
+            "h": 0.31,
+            "rotation": 270,
+            "color": "#ac8c68",
+            "elevation": 1.55,
+            "mountWallId": "up-stair-west",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-10",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 10",
+            "x": 0.194,
+            "z": 7.27,
+            "w": 0.2,
+            "d": 0.025,
+            "h": 0.25,
+            "rotation": 270,
+            "color": "#37352d",
+            "elevation": 1.89,
+            "mountWallId": "up-stair-west",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-11",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 11",
+            "x": 0.194,
+            "z": 7.38,
+            "w": 0.26,
+            "d": 0.025,
+            "h": 0.28,
+            "rotation": 270,
+            "color": "#4e4235",
+            "elevation": 1.25,
+            "mountWallId": "up-stair-west",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-12",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 12",
+            "x": 0.28,
+            "z": 7.589,
+            "w": 0.28,
+            "d": 0.025,
+            "h": 0.22,
+            "rotation": 180,
+            "color": "#ad906d",
+            "elevation": 1.21,
+            "mountWallId": "up-stair-south",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-13",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 13",
+            "x": 0.34,
+            "z": 7.589,
+            "w": 0.27,
+            "d": 0.025,
+            "h": 0.35,
+            "rotation": 180,
+            "color": "#39362d",
+            "elevation": 1.62,
+            "mountWallId": "up-stair-south",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-14",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 14",
+            "x": 0.73,
+            "z": 7.589,
+            "w": 0.31,
+            "d": 0.025,
+            "h": 0.25,
+            "rotation": 180,
+            "color": "#967753",
+            "elevation": 1.42,
+            "mountWallId": "up-stair-south",
+            "showMarker": false
+          },
+          {
+            "id": "up-stair-frame-15",
+            "type": "picture",
+            "name": "Cadre décoratif escalier 15",
+            "x": 0.78,
+            "z": 7.589,
+            "w": 0.2,
+            "d": 0.025,
+            "h": 0.2,
+            "rotation": 180,
+            "color": "#3e352b",
+            "elevation": 1.86,
+            "mountWallId": "up-stair-south",
+            "showMarker": false
           }
         ],
         "wallThickness": {
