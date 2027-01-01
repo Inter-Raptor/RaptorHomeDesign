@@ -54,3 +54,10 @@ Le composant hôte transmet les états HA au niveau actif, sans émettre de serv
 - Placard d’atelier tourné vers la pièce, rideau plissé devant les étagères et couvrant 25 % de leur largeur (réglable), armoire blanche et commode tournées vers la pièce. Échelle du lit déplacée vers le dégagement, armoire vitrée côté chambre, hauteur 2 m ; casiers à 1,30 m et véritable caisson technique fixe 46 × 53 cm pleine hauteur.
 - Douche italienne ouverte : le panneau fixe déjà placé entre la douche et le lavabo est conservé, les panneaux supplémentaires sont supprimés. Porte SDB à large encadrement noir et vitrage uniquement central.
 - Les trois ampoules du lustre sont rapprochées sous un unique pavillon, identifiants individuels et états partagés entre les étages conservés, sans émission de commande. Quinze cadres génériques dans l’escalier (sans photos personnelles), visibles selon la coupe des murs. Garde-corps qui bloquait l’arrivée supprimé.
+
+## V4 — ajustements de rendu et interactions
+- Poutres à 12 %, arbalétriers à 5 % ; correction du mobilier, de la douche ouverte, du lustre dans la trémie, des radiateurs et du vélo. Nouveaux modèles génériques : VMC à deux vitesses, étagère flottante et lampe triangle bois suspendue.
+- Fenêtres et Velux masquables en 3D sans état d'ouverture simulé ; les images fixes utilisent le réglage choisi lors de l'export.
+- Les portes instrumentées suivent le capteur d'ouverture ; un état inconnu peut masquer le vantail en 3D et afficher un marqueur d'état inconnu.
+- Retour d'état distinct facultatif pour un appareil, et animation 3D du déshumidificateur et de la VMC. Une VMC liée à un interrupteur représente petite vitesse à OFF et grande vitesse à ON (valider le câblage).
+- Conditions de présence génériques : charge du téléphone et plage horaire traversant minuit, combinable avec une entité. Pas d'identifiants réels dans le dépôt. Navigation étage/rotation réunie.

@@ -7,7 +7,7 @@ class Element{
  dispatchEvent(e){this.lastEvent=e;return true} getBoundingClientRect(){return{width:800,height:500}}
  getContext(t){return t==='webgl'?gl:null}
 }
-let drawCount=0,renderedQuarterOpacity=false;const gl=new Proxy({getShaderParameter:()=>true,getProgramParameter:()=>true,getAttribLocation:()=>0,uniform1f:(u,v)=>{if(v===.25)renderedQuarterOpacity=true},drawArrays:(a,b,c)=>{drawCount=c},bufferData:(t,v)=>assert(v.every(Number.isFinite))},{get:(t,k)=>t[k]??(()=>{})});
+let drawCount=0,renderedStructureOpacity=false;const gl=new Proxy({getShaderParameter:()=>true,getProgramParameter:()=>true,getAttribLocation:()=>0,uniform1f:(u,v)=>{if(v===.12||v===.05)renderedStructureOpacity=true},drawArrays:(a,b,c)=>{drawCount=c},bufferData:(t,v)=>assert(v.every(Number.isFinite))},{get:(t,k)=>t[k]??(()=>{})});
 const customElements={registry:{},get(n){return this.registry[n]},define(n,v){this.registry[n]=v}};
 const context={console,HTMLElement:Element,customElements,window:{},Option:class{constructor(t,v){this.textContent=t;this.value=v}},CustomEvent:class{constructor(type,v){this.type=type;Object.assign(this,v)}},document:{createElement:n=>new(customElements.get(n)||Element)},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{},confirm:()=>true,ResizeObserver:class{observe(){}disconnect(){}},devicePixelRatio:1};
 vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/RaptorHomeDesign.js'),'utf8'),context);
@@ -19,7 +19,7 @@ const demo=apartmentMultiDemo(),upper=demo.additionalFloors[0].project;
 if(!validBuilding(building)||!validBuilding(demo)||JSON.stringify(demo)!==JSON.stringify(building))throw Error('building schema or saved example mismatch');
 for(let k of Object.keys(rdc))if(k!=='objects'&&JSON.stringify(rdc[k])!==JSON.stringify(demo[k]))throw Error('RDC properties changed: '+k);
 if(JSON.stringify(rdc.objects)!==JSON.stringify(demo.objects.slice(0,131)))throw Error('RDC objects changed');
-if(demo.objects.length!==136||upper.objects.length!==82||upper.rooms.length!==5||upper.objects.filter(o=>o.type==='roof_window').length!==2)throw Error('wrong upper/RDC counts');
+if(demo.objects.length!==136||upper.objects.length!==90||upper.rooms.length!==5||upper.objects.filter(o=>o.type==='roof_window').length!==2)throw Error('wrong upper/RDC counts');
 for(let p of [demo,upper])for(let o of p.objects)if(o.entity||o.texture||o.presenceEntities?.length||o.controlEntities?.length||o.lockEntity)throw Error('private data embedded');
 if(upper.rooms.some(r=>roomContains(r,.6,6.65)))throw Error('floor covers stair void');
 if(upper.rooms.some(r=>!outlineValid(r))||!upper.walls.some(w=>w.heightStart&&w.heightEnd))throw Error('roof profiles missing');
@@ -46,11 +46,20 @@ setFloorBinding(empty,empty,shared,'');if(empty.bindings[shared.id]||empty.addit
 if(upper.objects.find(o=>o.id==='up-beam-south').color!=='#302e2e'||upper.objects.find(o=>o.id==='up-beam-south-child').color==='#302e2e')throw Error('bath-only dark beam');
 if(upper.objects.find(o=>o.id==='up-stairs-down').h!==2.7||upper.objects.find(o=>o.id==='up-atelier-cabinet').type!=='curtain_wardrobe')throw Error('upstairs stair or furniture missing');
 const byId=id=>upper.objects.find(o=>o.id===id);
-if(upper.objects.filter(o=>['beam','roof_brace'].includes(o.type)).some(o=>o.structureOpacity!==.25))throw Error('beam opacity');
+if(upper.objects.filter(o=>['beam','roof_brace'].includes(o.type)).some(o=>o.structureOpacity!==(o.type==='beam'?.12:.05)))throw Error('beam opacity');
 if(byId('up-atelier-wardrobe').rotation!==270||byId('up-atelier-drawers').rotation!==270||byId('up-child-glass').rotation!==270||!byId('up-child-loftbed').ladderLeft)throw Error('room-facing furniture');
-if(byId('up-child-glass').h!==2||byId('up-child-cubes').h!==1.3||byId('up-child-column').type!=='technical_chase'||byId('up-child-column').h!==2.28)throw Error('child room heights or technical chase');
+if(byId('up-child-glass').h!==1.3||byId('up-child-cubes').h!==2||byId('up-child-column').type!=='technical_chase'||byId('up-child-column').h!==2.28)throw Error('child room heights or technical chase');
 if(byId('up-atelier-cabinet').rotation!==180||byId('up-atelier-cabinet').curtainCoverage!==.25||byId('up-landing-rail'))throw Error('curtain or blocked stair passage');
 if(!byId('up-bath-shower').externalShowerScreen||!byId('up-bath-divider').asymmetricGlass||!byId('up-door-bath').centralGlass)throw Error('walk-in shower or bathroom door');
+if(byId('up-bath-dehumidifier').w!==.25||byId('up-bath-dehumidifier').d!==.15||byId('up-bath-dehumidifier').h!==.5||byId('up-child-astronaut').h!==.225||!byId('up-astronaut-shelf'))throw Error('appliance or astronaut dimensions');
+let parentDoor=byId('up-door-parents'),doorCfg={bindings:{[parentDoor.id]:'binary_sensor.mock_door'}},openDoor={states:{'binary_sensor.mock_door':{state:'on'}}},closedDoor={states:{'binary_sensor.mock_door':{state:'off'}}};
+if(!objectVisual(parentDoor,doorCfg,openDoor).on||objectVisual(parentDoor,doorCfg,closedDoor).on||objectVisual(parentDoor,doorCfg,{connected:false}).available)throw Error('live door state');
+let vmc=byId('up-vmc'),vmcCfg={bindings:{[vmc.id]:'switch.mock_speed'}},low={states:{'switch.mock_speed':{state:'off'}}},high={states:{'switch.mock_speed':{state:'on'}}};
+if(objectVisual(vmc,vmcCfg,low).on||!objectVisual(vmc,vmcCfg,high).on||!actionFor('switch.mock_speed',low.states['switch.mock_speed'],'on'))throw Error('VMC two speeds');
+let sleeper=byId('up-parent-sleeper-left'),sleepCfg={bindings:{[sleeper.id]:'sensor.mock_phone'}};
+if(!objectVisual(sleeper,sleepCfg,{states:{'sensor.mock_phone':{state:'charging'}}}).on||objectVisual(sleeper,sleepCfg,{states:{'sensor.mock_phone':{state:'discharging'}}}).on||renderObjectVisible(sleeper,{}))throw Error('sleeper charging');
+let rule=byId('up-child-sleeper').presenceSchedule;
+if(!scheduledPresence(rule,new Date('2027-01-01T19:00:00Z'),'Europe/Paris')||!scheduledPresence(rule,new Date('2027-01-02T06:29:00Z'),'Europe/Paris')||scheduledPresence(rule,new Date('2027-01-02T06:30:00Z'),'Europe/Paris')||scheduledPresence(rule,new Date('2027-01-01T18:59:00Z'),'Europe/Paris'))throw Error('schedule boundary');
 const group=upper.objects.filter(o=>o.type==='stair_pendant');
 if(group.length!==3||group.filter(o=>o.pendantCanopy).length!==1||group.some(o=>group.some(k=>Math.hypot(o.x-k.x,o.z-k.z)>.18)))throw Error('stair chandelier spacing');
 if(upper.objects.filter(o=>o.type==='picture'&&o.mountWallId).length!==15||upper.objects.some(o=>o.mountWallId&&!upper.walls.some(w=>w.id===o.mountWallId)))throw Error('stair gallery');
@@ -63,4 +72,4 @@ let legacy={type:'custom:raptor-home-design-v171',project:{fixedView:{format:'pr
 let host=new RaptorHomeLevelHost();host.setConfig({floors:[{floorName:'RDC',card:legacy},{floorName:'Étage',card:{type:'custom:raptor-home-design-multi-test',project:upper}}]});host.isConnected=true;host.connectedCallback();host.hass=hs;
 let legacyCard=host._cards[0];if(JSON.stringify(legacyCard.config)!==JSON.stringify(legacy)||host.getCardSize()!==5)throw Error('legacy config altered');
 host._show(1);host._show(0);if(host._cards[0]!==legacyCard||JSON.stringify(host._cards[0].config)!==JSON.stringify(legacy))throw Error('legacy card recreated or altered on navigation');
-`,context);assert(drawCount>0);assert(renderedQuarterOpacity);console.log('PASS: identical RDC, private-association preservation, 5 polygons and stair void, rooftop windows, safe multi-floor import, isolated test card, no automatic commands, charging/leak sensors');
+`,context);assert(drawCount>0);assert(renderedStructureOpacity);console.log('PASS: identical RDC, private-association preservation, 5 polygons and stair void, rooftop windows, safe multi-floor import, isolated test card, no automatic commands, charging/leak sensors');

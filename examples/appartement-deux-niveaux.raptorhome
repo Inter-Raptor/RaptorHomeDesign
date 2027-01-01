@@ -2356,8 +2356,8 @@
       "id": "up-stair-light-1",
       "type": "stair_pendant",
       "name": "Lustre escalier — ampoule 1",
-      "x": 0.49,
-      "z": 6.27,
+      "x": 0.33,
+      "z": 5.28,
       "w": 0.1,
       "d": 0.1,
       "h": 0.62,
@@ -2371,8 +2371,8 @@
       "id": "up-stair-light-2",
       "type": "stair_pendant",
       "name": "Lustre escalier — ampoule 2",
-      "x": 0.6,
-      "z": 6.27,
+      "x": 0.46,
+      "z": 5.25,
       "w": 0.1,
       "d": 0.1,
       "h": 0.89,
@@ -2386,8 +2386,8 @@
       "id": "up-stair-light-3",
       "type": "stair_pendant",
       "name": "Lustre escalier — ampoule 3",
-      "x": 0.545,
-      "z": 6.38,
+      "x": 0.44,
+      "z": 5.39,
       "w": 0.1,
       "d": 0.1,
       "h": 0.44,
@@ -3003,8 +3003,8 @@
             "id": "up-elliptical",
             "type": "elliptical",
             "name": "Elliptical",
-            "x": 1.89985,
-            "z": 2.13627,
+            "x": 2.8,
+            "z": 1.94,
             "w": 0.63,
             "d": 1.28,
             "h": 1.55,
@@ -3203,7 +3203,7 @@
             "z": 5.88067,
             "w": 0.78,
             "d": 0.6,
-            "h": 2.0,
+            "h": 1.3,
             "rotation": 270,
             "color": "#65594c",
             "elevation": 0
@@ -3216,7 +3216,7 @@
             "z": 4.10344,
             "w": 1.55,
             "d": 0.42,
-            "h": 1.3,
+            "h": 2,
             "rotation": 0,
             "color": "#59493d",
             "elevation": 0,
@@ -3266,15 +3266,15 @@
           {
             "id": "up-child-astronaut",
             "type": "astronaut_lamp",
-            "name": "Child astronaut",
-            "x": 7.15158,
-            "z": 4.06274,
-            "w": 0.16,
-            "d": 0.19,
-            "h": 0.25,
-            "rotation": 0,
-            "color": "#eee8df",
-            "elevation": 0.82
+            "name": "Projecteur astronaute",
+            "x": 7.17869,
+            "z": 4.063,
+            "w": 0.11,
+            "d": 0.11,
+            "h": 0.225,
+            "rotation": 90,
+            "color": "#f7f5ef",
+            "elevation": 0.85
           },
           {
             "id": "up-child-radiator",
@@ -3346,8 +3346,8 @@
             "id": "up-bath-toilet",
             "type": "toilet",
             "name": "Bath toilet",
-            "x": 3.0669,
-            "z": 6.43691,
+            "x": 2.84,
+            "z": 6.58,
             "w": 0.39,
             "d": 0.62,
             "h": 0.72,
@@ -3405,14 +3405,14 @@
           {
             "id": "up-bath-towel",
             "type": "towelrail",
-            "name": "Bath towel",
-            "x": 2.40195,
-            "z": 6.02991,
+            "name": "Radiateur salle de bain",
+            "x": 1.95,
+            "z": 6.03,
             "w": 0.6,
             "d": 0.11,
             "h": 1.0,
             "rotation": 0,
-            "color": "#e3e3df",
+            "color": "#202020",
             "elevation": 0.4
           },
           {
@@ -3432,12 +3432,12 @@
           {
             "id": "up-bath-dehumidifier",
             "type": "dehumidifier",
-            "name": "Bath dehumidifier",
+            "name": "Déshumidificateur",
             "x": 2.64622,
             "z": 7.46797,
-            "w": 0.32,
-            "d": 0.27,
-            "h": 0.54,
+            "w": 0.25,
+            "d": 0.15,
+            "h": 0.5,
             "rotation": 0,
             "color": "#d8d5ca",
             "elevation": 0
@@ -3486,7 +3486,7 @@
             "id": "up-bath-applique",
             "type": "wall_sconce",
             "name": "Bath applique",
-            "x": 2.3341,
+            "x": 1.95,
             "z": 6.02991,
             "w": 0.15,
             "d": 0.12,
@@ -3575,7 +3575,7 @@
             "rotation": 0,
             "color": "#eeeae4",
             "elevation": 2.095,
-            "structureOpacity": 0.25
+            "structureOpacity": 0.12
           },
           {
             "id": "up-beam-south",
@@ -3589,7 +3589,7 @@
             "rotation": 0,
             "color": "#302e2e",
             "elevation": 2.095,
-            "structureOpacity": 0.25
+            "structureOpacity": 0.12
           },
           {
             "id": "up-brace-north",
@@ -3603,7 +3603,7 @@
             "rotation": 0,
             "color": "#f0ede8",
             "elevation": 0.54,
-            "structureOpacity": 0.25
+            "structureOpacity": 0.05
           },
           {
             "id": "up-brace-south",
@@ -3617,7 +3617,7 @@
             "rotation": 180,
             "color": "#3c3734",
             "elevation": 0.74,
-            "structureOpacity": 0.25
+            "structureOpacity": 0.05
           },
           {
             "id": "up-stairs-down",
@@ -3653,7 +3653,7 @@
           {
             "id": "up-door-parents",
             "type": "door_leaf",
-            "name": "Door parents",
+            "name": "Porte parents",
             "x": 4.0304,
             "z": 3.39797,
             "w": 0.78,
@@ -3662,7 +3662,8 @@
             "rotation": 35,
             "color": "#c7b7a0",
             "elevation": 0,
-            "showMarker": false
+            "showMarker": true,
+            "hideDoorOnUnknown": true
           },
           {
             "id": "up-contact-parents",
@@ -3675,12 +3676,13 @@
             "h": 0.075,
             "rotation": 35,
             "color": "#eeeae1",
-            "elevation": 1.95
+            "elevation": 1.95,
+            "showMarker": false
           },
           {
             "id": "up-door-child",
             "type": "door_leaf",
-            "name": "Door child",
+            "name": "Porte chambre",
             "x": 4.61392,
             "z": 4.37477,
             "w": 0.78,
@@ -3689,12 +3691,13 @@
             "rotation": 90,
             "color": "#c7b7a0",
             "elevation": 0,
-            "showMarker": false
+            "showMarker": true,
+            "hideDoorOnUnknown": true
           },
           {
             "id": "up-contact-child",
             "type": "door_contact",
-            "name": "Capteur porte child",
+            "name": "Capteur porte chambre",
             "x": 4.74963,
             "z": 4.37477,
             "w": 0.045,
@@ -3702,7 +3705,8 @@
             "h": 0.075,
             "rotation": 90,
             "color": "#eeeae1",
-            "elevation": 1.95
+            "elevation": 1.95,
+            "showMarker": false
           },
           {
             "id": "up-door-bath",
@@ -3832,8 +3836,8 @@
             "id": "up-stair-light-1",
             "type": "stair_pendant",
             "name": "Lustre escalier — ampoule 1",
-            "x": 0.49,
-            "z": 6.27,
+            "x": 0.33,
+            "z": 5.28,
             "w": 0.1,
             "d": 0.1,
             "h": 0.62,
@@ -3847,8 +3851,8 @@
             "id": "up-stair-light-2",
             "type": "stair_pendant",
             "name": "Lustre escalier — ampoule 2",
-            "x": 0.6,
-            "z": 6.27,
+            "x": 0.46,
+            "z": 5.25,
             "w": 0.1,
             "d": 0.1,
             "h": 0.89,
@@ -3862,8 +3866,8 @@
             "id": "up-stair-light-3",
             "type": "stair_pendant",
             "name": "Lustre escalier — ampoule 3",
-            "x": 0.545,
-            "z": 6.38,
+            "x": 0.44,
+            "z": 5.39,
             "w": 0.1,
             "d": 0.1,
             "h": 0.44,
@@ -3886,7 +3890,7 @@
             "rotation": 0,
             "color": "#e5e1da",
             "elevation": 2.095,
-            "structureOpacity": 0.25
+            "structureOpacity": 0.12
           },
           {
             "id": "up-beam-south-child",
@@ -3900,7 +3904,7 @@
             "rotation": 0,
             "color": "#e4ded5",
             "elevation": 2.095,
-            "structureOpacity": 0.25
+            "structureOpacity": 0.12
           },
           {
             "id": "up-stair-frame-01",
@@ -4126,6 +4130,136 @@
             "elevation": 1.86,
             "mountWallId": "up-stair-south",
             "showMarker": false
+          },
+          {
+            "id": "up-atelier-radiator",
+            "type": "panelradiator",
+            "name": "Radiateur non connecté",
+            "x": 3.35,
+            "z": 2.36,
+            "w": 0.68,
+            "d": 0.12,
+            "h": 0.55,
+            "rotation": 90,
+            "color": "#ecebe5",
+            "elevation": 0.18
+          },
+          {
+            "id": "up-vmc",
+            "type": "vmc_unit",
+            "name": "VMC — petite / grande vitesse",
+            "x": 8.39,
+            "z": 3.5,
+            "w": 0.6,
+            "d": 0.38,
+            "h": 0.32,
+            "rotation": 0,
+            "color": "#d9dfdc",
+            "elevation": 0.04
+          },
+          {
+            "id": "up-astronaut-shelf",
+            "type": "floating_shelf",
+            "name": "Petite étagère astronaute",
+            "x": 7.17869,
+            "z": 4.063,
+            "w": 0.22,
+            "d": 0.23,
+            "h": 0.025,
+            "rotation": 90,
+            "color": "#b99b78",
+            "elevation": 0.825
+          },
+          {
+            "id": "up-parent-bedlamp-left",
+            "type": "triangle_wood_pendant",
+            "name": "Lampe de chevet suspendue",
+            "x": 4.81748,
+            "z": 3.52007,
+            "w": 0.32,
+            "d": 0.095,
+            "h": 1.13,
+            "rotation": 180,
+            "color": "#b9874e",
+            "elevation": 1.15,
+            "lightRange": 1.1
+          },
+          {
+            "id": "up-parent-bedlamp-right",
+            "type": "triangle_wood_pendant",
+            "name": "Lampe de chevet suspendue",
+            "x": 6.92088,
+            "z": 3.52007,
+            "w": 0.32,
+            "d": 0.095,
+            "h": 1.13,
+            "rotation": 180,
+            "color": "#b9874e",
+            "elevation": 1.15,
+            "lightRange": 1.1
+          },
+          {
+            "id": "up-parent-sleeper-left",
+            "type": "sleeping_person",
+            "name": "Personne au lit (téléphone en charge)",
+            "x": 5.5,
+            "z": 2.69,
+            "w": 0.6,
+            "d": 1.76,
+            "h": 0.18,
+            "rotation": 180,
+            "color": "#8c9295",
+            "elevation": 0.63,
+            "presenceWhenCharging": true,
+            "showMarker": false,
+            "parts": {
+              "blanket": "#8c9295",
+              "skin": "#d7ad89",
+              "hair": "#604d3b"
+            }
+          },
+          {
+            "id": "up-parent-sleeper-right",
+            "type": "sleeping_person",
+            "name": "Personne au lit (téléphone en charge)",
+            "x": 6.26,
+            "z": 2.69,
+            "w": 0.6,
+            "d": 1.76,
+            "h": 0.18,
+            "rotation": 180,
+            "color": "#8c9295",
+            "elevation": 0.63,
+            "presenceWhenCharging": true,
+            "showMarker": false,
+            "parts": {
+              "blanket": "#8c9295",
+              "skin": "#d8b28e",
+              "hair": "#5c4436"
+            }
+          },
+          {
+            "id": "up-child-sleeper",
+            "type": "sleeping_person",
+            "name": "Enfant au lit",
+            "x": 6.27,
+            "z": 6.925,
+            "w": 0.57,
+            "d": 1.56,
+            "h": 0.15,
+            "rotation": 90,
+            "color": "#7fa44a",
+            "elevation": 1.18,
+            "presenceSchedule": {
+              "start": "20:00",
+              "end": "07:30"
+            },
+            "showMarker": false,
+            "parts": {
+              "blanket": "#7fa44a",
+              "skin": "#e0b894",
+              "hair": "#694f32"
+            }
           }
         ],
         "wallThickness": {

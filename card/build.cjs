@@ -15,12 +15,12 @@ function createRenderer(c3,onChange=()=>{}){
 let model,simStates={},angle=-Math.PI/4,zoom=1,nightMode=false,daylight=100,viewBounds3=null,fullWalls=false,pan={x:0,y:0},frame3=null;
 ${cut('function walls()','for(let [x,z,kind]')}
 ${line('function bounds()')}
-function stateFor(o){return simStates[o.id]||(simStates[o.id]={on:conditionObject(o),brightness:85,color:'#ffd49a',position:100})}
+function stateFor(o){return simStates[o.id]||(simStates[o.id]={on:conditionObject(o)&&!o.presenceWhenCharging&&!o.presenceSchedule&&o.type!=='phone_charge',brightness:85,color:'#ffd49a',position:100})}
 function size(c){const r=c.getBoundingClientRect(),dpr=Math.min(globalThis.devicePixelRatio||1,1.5),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return{w,h,dpr}}
 ${engine}
 textureRequestRender=onChange;
 return {
- draw(project,states,view){if(!gl||gl.isContextLost?.()===true)return false;model={...project,ghostWindows:view.ghostWindows??project.ghostWindows};simStates=states;angle=view.angle;zoom=view.zoom;nightMode=view.night;daylight=view.daylight??(view.night?0:100);fullWalls=view.fullWalls;return draw3d()},
+ draw(project,states,view){if(!gl||gl.isContextLost?.()===true)return false;model={...project,ghostWindows:view.ghostWindows??project.ghostWindows,hideWindows:view.hideWindows??project.hideWindows};simStates=states;angle=view.angle;zoom=view.zoom;nightMode=view.night;daylight=view.daylight??(view.night?0:100);fullWalls=view.fullWalls;return draw3d()},
  project(o){if(!frame3)return null;if(o.type==='shutter'&&o.windowId)o=shutterAlignment(o)?.object||o;const f=frame3,x=o.x-f.b.x,z=o.z-f.b.z,d=x*Math.sin(angle)+z*Math.cos(angle),y=o.type==='stair_access'?0:elev(o)+o.h*.6;return{x:(f.w/2+(x*Math.cos(angle)-z*Math.sin(angle))*f.scale)/f.dpr,y:(f.h/2-((y*Math.cos(f.pitch)-d*Math.sin(f.pitch))*f.scale-f.h*(f.shift??.10)))/f.dpr}},
  dispose(){disposeTextures();if(gl){gl.deleteBuffer(buffer);gl.deleteProgram(program)}}
 };
