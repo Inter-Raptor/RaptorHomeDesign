@@ -61,3 +61,9 @@ Le composant hôte transmet les états HA au niveau actif, sans émettre de serv
 - Les portes instrumentées suivent le capteur d'ouverture ; un état inconnu peut masquer le vantail en 3D et afficher un marqueur d'état inconnu.
 - Retour d'état distinct facultatif pour un appareil, et animation 3D du déshumidificateur et de la VMC. Une VMC liée à un interrupteur représente petite vitesse à OFF et grande vitesse à ON (valider le câblage).
 - Conditions de présence génériques : charge du téléphone et plage horaire traversant minuit, combinable avec une entité. Pas d'identifiants réels dans le dépôt. Navigation étage/rotation réunie.
+
+## V4.1 — lecture du plan et VMC hors maquette
+- L'éditeur présente par défaut les grandes annotations dans une bande d'informations indépendante du canevas, sous le plan. « Infos sur le plan » rétablit leur position originale sans modifier les coordonnées sauvegardées.
+- « Entités » liste tous les objets associés du niveau ; les petits repères sur le plan regroupent une même entité et respectent les marqueurs masqués. Le bouton « Masquer repères » laisse la géométrie seule.
+- La VMC du modèle de démonstration garde ses associations, sans appareil 3D visible. Sa fiche hors plan propose la petite/grande vitesse en simulation locale ; la carte HA utilise l'état réel et désactive la commande si indisponible ou en aperçu. Le RDC historique et ses commandes ne sont pas modifiés.
+- Test `node tests/overlay.cjs` : navigation, repères, liste, états locaux VMC, séparation des bulles. Le test accepte aussi un chemin HTML privé en argument, sans publier son contenu.
