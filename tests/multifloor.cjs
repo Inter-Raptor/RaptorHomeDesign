@@ -9,7 +9,7 @@ class Element{
 }
 let drawCount=0,renderedStructureOpacity=false;const gl=new Proxy({getShaderParameter:()=>true,getProgramParameter:()=>true,getAttribLocation:()=>0,uniform1f:(u,v)=>{if(v===.12||v===.05)renderedStructureOpacity=true},drawArrays:(a,b,c)=>{drawCount=c},bufferData:(t,v)=>assert(v.every(Number.isFinite))},{get:(t,k)=>t[k]??(()=>{})});
 const customElements={registry:{},get(n){return this.registry[n]},define(n,v){this.registry[n]=v}};
-const context={console,HTMLElement:Element,customElements,window:{},Option:class{constructor(t,v){this.textContent=t;this.value=v}},CustomEvent:class{constructor(type,v){this.type=type;Object.assign(this,v)}},document:{createElement:n=>new(customElements.get(n)||Element)},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{},confirm:()=>true,ResizeObserver:class{observe(){}disconnect(){}},devicePixelRatio:1};
+const context={console,AbortController,HTMLElement:Element,customElements,window:{},Option:class{constructor(t,v){this.textContent=t;this.value=v}},CustomEvent:class{constructor(type,v){this.type=type;Object.assign(this,v)}},document:{createElement:n=>new(customElements.get(n)||Element)},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{},confirm:()=>true,ResizeObserver:class{observe(){}disconnect(){}},devicePixelRatio:1};
 vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/RaptorHomeDesign.js'),'utf8'),context);
 
 context.rdc=JSON.parse(fs.readFileSync(path.join(__dirname,'../examples/appartement-ouvert.raptorhome'),'utf8'));
@@ -20,7 +20,8 @@ if(!validBuilding(building)||!validBuilding(demo)||JSON.stringify(demo)!==JSON.s
 for(let k of Object.keys(rdc))if(k!=='objects'&&JSON.stringify(rdc[k])!==JSON.stringify(demo[k]))throw Error('RDC properties changed: '+k);
 if(JSON.stringify(rdc.objects)!==JSON.stringify(demo.objects.slice(0,131)))throw Error('RDC objects changed');
 if(demo.objects.length!==136||upper.objects.length!==90||upper.rooms.length!==5||upper.objects.filter(o=>o.type==='roof_window').length!==2)throw Error('wrong upper/RDC counts');
-for(let p of [demo,upper])for(let o of p.objects)if(o.entity||o.texture||o.presenceEntities?.length||o.controlEntities?.length||o.lockEntity)throw Error('private data embedded');
+for(let p of [demo,upper])for(let o of p.objects)if(o.texture||o.lockEntity||o.entity&&!/^[a-z][a-z0-9_]*\\.[a-z0-9_]+$/.test(o.entity))throw Error('personal media or invalid entity embedded');
+if(demo.objects.find(o=>o.id==='v15-front-door')?.entity!=='binary_sensor.porte_entree_contact'||demo.objects.filter(o=>o.type==='leak_sensor'&&o.entity&&o.modelVisible===false).length!==2||upper.objects.filter(o=>o.entity).length!==28)throw Error('authorized example associations missing');
 if(upper.rooms.some(r=>roomContains(r,.6,6.65)))throw Error('floor covers stair void');
 if(upper.rooms.some(r=>!outlineValid(r))||!upper.walls.some(w=>w.heightStart&&w.heightEnd))throw Error('roof profiles missing');
 let wrong=copy(demo);wrong.additionalFloors[0].project.rooms[0].outline=[[0,0],[1,1],[0,1],[1,0]];if(validBuilding(wrong))throw Error('self-intersecting floor accepted');
@@ -92,5 +93,5 @@ customElements.define('raptor-home-design-v171',PrivateExisting);
 let legacy={type:'custom:raptor-home-design-v171',project:{fixedView:{format:'private-layout'}},bindings:{test:'light.mock'},controls:true,commandNotifications:true,ambiancePresets:[{name:'mock'}],wallIdle:{enabled:true}};
 let host=new RaptorHomeLevelHost();host.setConfig({floors:[{floorName:'RDC',card:legacy},{floorName:'Étage',card:{type:'custom:raptor-home-design-multi-test',project:upper}}]});host.isConnected=true;host.connectedCallback();host.hass=hs;
 let legacyCard=host._cards[0];if(JSON.stringify(legacyCard.config)!==JSON.stringify(legacy)||host.getCardSize()!==5)throw Error('legacy config altered');
-host._show(1);host._show(0);if(host._cards[0]!==legacyCard||JSON.stringify(host._cards[0].config)!==JSON.stringify(legacy))throw Error('legacy card recreated or altered on navigation');
+host._show(1);host._show(0);if(host._cards[0]===legacyCard||host._cards[1]!==null||JSON.stringify(host._cards[0].config)!==JSON.stringify(legacy))throw Error('inactive card not released or legacy config altered');
 `,context);assert(drawCount>0);assert(renderedStructureOpacity);console.log('PASS: identical RDC, private-association preservation, 5 polygons and stair void, rooftop windows, safe multi-floor import, isolated test card, no automatic commands, charging/leak sensors');

@@ -60,9 +60,9 @@ let win=model.openings.find(o=>o.kind==='window'),ww=walls().find(w=>w.id===win.
 const ip=copy(PLAN_EXAMPLE);ip.wallThickness={exterior:50,interior:12};ip.openings[1].sillOverhang=18;ip.openings[1].sillHeight=95;let dec=decodePlan(ip);if(dec.wallThickness.exterior!==.5||dec.openings[1].sillOverhang!==.18||dec.openings[1].sillHeight!==.95)throw Error('wall/sill JSON import');
 setMode('3d');scene();if(!verts.every(Number.isFinite))throw Error('sill geometry invalid');
 if(!valid(savedProject)||!valid(decodePlan(JSON.parse(JSON.stringify(savedProject)))))throw Error("saved example invalid");
-const apt=apartmentDemo();if(!valid(apt)||apt.rooms.length!==8||apt.openings.length!==8||apt.objects.some(o=>o.entity))throw Error('apartment demo schema/privacy');
+const apt=apartmentDemo();if(!valid(apt)||apt.rooms.length!==8||apt.openings.length!==8||!apt.objects.some(o=>o.entity))throw Error('apartment demo schema/authorized example bindings');
 model=apt;for(const o of apt.openings){const w=walls().find(w=>w.id===o.wallId);if(!w)throw Error('apartment opening wall missing');const l=Math.hypot(w.x2-w.x1,w.z2-w.z1);if(o.t*l<o.width/2||o.t*l+o.width/2>l)throw Error('apartment opening outside wall')}
-if(apt.objects.length!==131||apt.objects.some(o=>o.type==='christmas_tree'||o.presenceEntities||o.entity)||JSON.stringify(apt)!==JSON.stringify(savedProject))throw Error('current apartment mismatch or private bindings');
+if(apt.objects.length!==131||apt.objects.some(o=>o.type==='christmas_tree'||o.texture||o.lockEntity)||JSON.stringify(apt)!==JSON.stringify(savedProject))throw Error('current apartment mismatch or private media/locks');
 if(apt.name!=='L’appartement du créateur'||!apt.objects.some(o=>o.type==='creator_wall')||!apt.objects.some(o=>o.type==='catbridge_creator')||!apt.objects.some(o=>o.type==='cagelight'))throw Error('creator collection demo missing');
 if(!apt.objects.some(o=>o.type==='doublequarterstairs'))throw Error('stairs missing');
 const wallUnit=apt.objects.find(o=>o.type==='creator_wall');if(wallUnit.w!==5.07||wallUnit.h!==2.40)throw Error('V2 dimensions lost');

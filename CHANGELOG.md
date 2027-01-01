@@ -1,3 +1,10 @@
+## V4.3 — Appartement du créateur sur deux niveaux
+
+- Exemple actuel, sans décoration de Noël : RDC conservé et étage mansardé complet, catalogue enrichi, navigation unifiée et Velux.
+- Associations réelles de démonstration publiées à la demande du créateur ; états de la démonstration entièrement simulés et exemple HA livré en lecture seule.
+- Capteurs de porte et fuite, retour de chauffe, VMC et mouvement du déshumidificateur ; calques HD jour/nuit et quatre orientations.
+- Export fixe : regroupement par entité et masques de lumière plus légers, images de meubles conservées en HD ; niveau inactif démonté, paquets de vues privés facultatifs et chargement à la demande.
+
 # Journal des changements
 
 ## 0.15-alpha — actualisation de l’appartement exemple

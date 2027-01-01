@@ -134,6 +134,29 @@ Depuis le studio, **Exporter HA fixe** crée les fonds jour/nuit et calques de l
 
 Tests du modèle, de la carte simulée, des calques et des étages réussis. Vérification navigateur et Home Assistant réel encore nécessaire. Voir [le guide d'installation et les modes](card/README.md).
 
-## Multi-étages — branche de test
+## Multi-étages — appartement du créateur (V4.3)
 
-Voir [les étapes de validation et d’installation](TEST-MULTI-ETAGES.md). Ne pas installer sur le tableau de bord principal avant validation.
+- Le bouton **Exemples → L’appartement du créateur** charge désormais le RDC et l'étage mansardé : mobilier sur mesure, Velux, poutres translucides, escalier, VMC, radiateurs et détecteurs de fuite.
+- Téléchargements : [projet `.raptorhome` multi-étages](examples/appartement-deux-niveaux.raptorhome) · [exemple de carte HA YAML](examples/appartement-createur-HA.yaml) (commandes désactivées par défaut). Le [testeur web](https://inter-raptor.github.io/RaptorHomeDesign/card/preview.html) simule ce même appartement. Les identifiants HA réels de l'exemple sont inclus avec l'accord du créateur pour montrer les associations ; l'éditeur reste en simulation locale. Remplacez-les par vos propres entités sur votre installation. Aucun état en direct, jeton, clé, URL HA privée ni photographie personnelle n'est fourni.
+- Export fixe : quatre orientations et fonds jour/nuit, portes pilotées par les capteurs (pas par une serrure), bulles de fuite, VMC et mouvement du déshumidificateur. Le rendu 3D est facultatif. Les groupes de lumières associés à une même entité et les masques réduits limitent la taille des images ; les fonds et les calques d'objets restent en HD.
+- Le composant hôte ne conserve plus le niveau inactif monté ; les ressources graphiques sont libérées et l'orientation reste mémorisée. Les vues privées peuvent être chargées par niveau depuis un paquet AES-GCM ; le fichier de configuration reste dans Home Assistant et contient la clé. Cette option nécessite un contexte HTTPS. Voir [le guide de validation](TEST-MULTI-ETAGES.md).
+
+L'installation sur le tableau de bord principal doit être validée sur une copie de test.
+
+### Option : stocker les images HD en paquets privés par étage
+
+Pour un export fixe multi-étages déjà créé, le script facultatif réduit le YAML et
+permet de charger uniquement les images du niveau actif :
+
+```bash
+python -m pip install pyyaml cryptography
+python tools/pack-private-floorplan.py export.yaml ../export-prive
+```
+
+Si l’export contient des PNG `/local/`, ajouter `--www chemin/vers/www`.
+Copier les fichiers binaires du dossier `export-prive/www` dans le dossier
+`www` de Home Assistant, puis importer `export-prive/dashboard.yaml` dans
+un tableau de bord privé. Utiliser **HTTPS** pour la décryption locale Web Crypto.
+Le YAML contient les clés : ne jamais le publier, partager ni placer sous `www`.
+L'exemple public utilise uniquement des identifiants d'entités autorisés et des
+états de simulation, sans ces clés, fichiers privés ou états réels.
