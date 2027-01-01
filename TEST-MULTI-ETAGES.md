@@ -14,3 +14,30 @@ Les téléphones ne sont visibles dans la carte HA que lorsque leur entité indi
  
 ## Validation
 `node card/build.cjs` pour reconstruire les bundles. Les tests Node dans `tests/` vérifient la géométrie, les contrôles HA simulés, le mode fixe et les imports. Le test navigateur `tests/smoke.cjs` nécessite Chromium et Playwright. À valider sur une vraie installation HA de test avant fusion.
+
+### Une carte existante plus récente ou personnalisée
+Le validateur du prototype public 0.15 ne connaît pas forcément les calques ou réglages d'une carte privée plus récente. **Ne pas réimporter ce RDC dans le prototype.** Une carte hôte `custom:raptor-home-design-level-host` conserve intégralement chaque configuration fille et la laisse à son propre moteur : elle ne l'importe, ne la nettoie et ne réassocie rien. Elle ne modifie pas les ressources précédentes. Exemple générique :
+
+```yaml
+type: custom:raptor-home-design-level-host
+floors:
+  - floorName: Rez-de-chaussée
+    card:
+      # Coller ici la configuration complète de la carte RDC actuelle.
+      type: custom:raptor-home-design-v171
+  - floorName: Étage
+    card:
+      type: custom:raptor-home-design-multi-test
+      controls: false
+      # Ajouter le projet de l'étage uniquement.
+      project:
+        schemaVersion: 1
+        units: m
+        name: Étage
+        rooms: []
+        walls: []
+        openings: []
+        objects: []
+```
+
+Le composant hôte transmet les états HA au niveau actif, sans émettre de service. Les cartes des niveaux déjà visités restent montées et leur configuration n'est pas réécrite pendant la navigation.

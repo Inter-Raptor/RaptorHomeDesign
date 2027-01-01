@@ -39,4 +39,11 @@ if(!objectVisual(phone,f,hs).on||objectVisual(phone,{bindings:{}},hs).on||!objec
 if(renderObjectVisible(phone,{})||!renderObjectVisible(phone,{[phone.id]:{on:true}}))throw Error('phone visibility invalid');
 let empty=cleanConfig({project:fresh(false)});importBuilding(empty,demo);if(empty.project.objects.length!==133||empty.additionalFloors.length!==1||!empty.additionalFloors[0].project.rooms[0].outline)throw Error('new full building import failed');
 let card=new RaptorHomeCardMultiTest();card.setConfig(cfg);card.hass={...hs,callService:()=>{throw Error('unexpected HA command')}};card.isConnected=true;card.connectedCallback();card._selectFloor(1);card._draw();if(card._config.floorName!=='Étage mansardé')throw Error('floor navigation');card._selectFloor(0);if(JSON.stringify(card._config.bindings)!==binding)throw Error('RDC bindings changed on navigation');card.disconnectedCallback();
+
+class PrivateExisting extends HTMLElement{setConfig(c){this.config=c}set hass(h){this.h=h}getCardSize(){return 5}}
+customElements.define('raptor-home-design-v171',PrivateExisting);
+let legacy={type:'custom:raptor-home-design-v171',project:{fixedView:{format:'private-layout'}},bindings:{test:'light.mock'},controls:true,commandNotifications:true,ambiancePresets:[{name:'mock'}],wallIdle:{enabled:true}};
+let host=new RaptorHomeLevelHost();host.setConfig({floors:[{floorName:'RDC',card:legacy},{floorName:'Étage',card:{type:'custom:raptor-home-design-multi-test',project:upper}}]});host.isConnected=true;host.connectedCallback();host.hass=hs;
+let legacyCard=host._cards[0];if(JSON.stringify(legacyCard.config)!==JSON.stringify(legacy)||host.getCardSize()!==5)throw Error('legacy config altered');
+host._show(1);host._show(0);if(host._cards[0]!==legacyCard||JSON.stringify(host._cards[0].config)!==JSON.stringify(legacy))throw Error('legacy card recreated or altered on navigation');
 `,context);assert(drawCount>0);console.log('PASS: identical RDC, private-association preservation, 5 polygons and stair void, rooftop windows, safe multi-floor import, isolated test card, no automatic commands, charging/leak sensors');
