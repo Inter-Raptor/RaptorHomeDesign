@@ -15,7 +15,7 @@ if(model.objects.length!==18)throw Error('undo failed');history(redoStack,undoSt
 if(model.objects.length!==19)throw Error('redo failed');
 if(!valid(JSON.parse(JSON.stringify(model))))throw Error('serialization failed');
 let invalid=copy(model);invalid.objects[0].w=-1;if(valid(invalid))throw Error('invalid size accepted');
-if(catalog.length!==242)throw Error('catalog count '+catalog.length);
+if(catalog.length!==259)throw Error('catalog count '+catalog.length);
 if(parseEntities('light.salon invalid cover.volet light.salon').join(',')!=='cover.volet,light.salon')throw Error('entity list parsing');
 if(parseEntities('[{"entity_id":"light.test"},{"entity_id":"bad"}]').length!==1)throw Error('entity JSON parsing');
 let bound=copy(model);bound.objects[0].entity='light.salon';if(!valid(bound))throw Error('entity binding invalid');bound.objects[0].entity='<script>';if(valid(bound))throw Error('invalid entity accepted');
@@ -89,4 +89,4 @@ let image=obj('picture',1,1);image.texture={frames:[{src:'data:image/png;base64,
 replacePlan(fresh());if(model.rooms.length!==3)throw Error('classic demo lost');
 replacePlan(apt);if(model.name!==apt.name)throw Error('apartment load failed');
 history(undoStack,redoStack);if(model.rooms.length!==3)throw Error('demo undo failed');
-`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 242 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, component colors, ghost mesh, sloped walls, annotations, AI JSON import, demo orientations, magnet-off pointer drag with grid active, clear demo door, wall thickness, camera-dependent cut, permanent slope, sills, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');
+`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 259 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, component colors, ghost mesh, sloped walls, annotations, AI JSON import, demo orientations, magnet-off pointer drag with grid active, clear demo door, wall thickness, camera-dependent cut, permanent slope, sills, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');

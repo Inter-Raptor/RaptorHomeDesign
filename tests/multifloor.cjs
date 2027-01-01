@@ -1,0 +1,42 @@
+const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm'),path=require('path');
+class Element{
+ constructor(){this.children=[];this.style={};this.events={};this.classList={toggle(){}};this.isConnected=false}
+ attachShadow(){return this.shadowRoot=new Element()}
+ append(...a){this.children.push(...a)} replaceChildren(...a){this.children=a} insertBefore(a,b){this.children.splice(this.children.indexOf(b),0,a)}
+ setAttribute(){} addEventListener(n,f){this.events[n]=f}
+ dispatchEvent(e){this.lastEvent=e;return true} getBoundingClientRect(){return{width:800,height:500}}
+ getContext(t){return t==='webgl'?gl:null}
+}
+let drawCount=0;const gl=new Proxy({getShaderParameter:()=>true,getProgramParameter:()=>true,getAttribLocation:()=>0,drawArrays:(a,b,c)=>{drawCount=c},bufferData:(t,v)=>assert(v.every(Number.isFinite))},{get:(t,k)=>t[k]??(()=>{})});
+const customElements={registry:{},get(n){return this.registry[n]},define(n,v){this.registry[n]=v}};
+const context={console,HTMLElement:Element,customElements,window:{},Option:class{constructor(t,v){this.textContent=t;this.value=v}},CustomEvent:class{constructor(type,v){this.type=type;Object.assign(this,v)}},document:{createElement:n=>new(customElements.get(n)||Element)},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{},confirm:()=>true,ResizeObserver:class{observe(){}disconnect(){}},devicePixelRatio:1};
+vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/RaptorHomeDesign.js'),'utf8'),context);
+
+context.rdc=JSON.parse(fs.readFileSync(path.join(__dirname,'../examples/appartement-ouvert.raptorhome'),'utf8'));
+context.building=JSON.parse(fs.readFileSync(path.join(__dirname,'../examples/appartement-deux-niveaux.raptorhome'),'utf8'));
+vm.runInContext(`
+const demo=apartmentMultiDemo(),upper=demo.additionalFloors[0].project;
+if(!validBuilding(building)||!validBuilding(demo)||JSON.stringify(demo)!==JSON.stringify(building))throw Error('building schema or saved example mismatch');
+for(let k of Object.keys(rdc))if(k!=='objects'&&JSON.stringify(rdc[k])!==JSON.stringify(demo[k]))throw Error('RDC properties changed: '+k);
+if(JSON.stringify(rdc.objects)!==JSON.stringify(demo.objects.slice(0,131)))throw Error('RDC objects changed');
+if(demo.objects.length!==133||upper.objects.length!==66||upper.rooms.length!==5||upper.objects.filter(o=>o.type==='roof_window').length!==2)throw Error('wrong upper/RDC counts');
+for(let p of [demo,upper])for(let o of p.objects)if(o.entity||o.texture||o.presenceEntities?.length||o.controlEntities?.length||o.lockEntity)throw Error('private data embedded');
+if(upper.rooms.some(r=>roomContains(r,.6,6.65)))throw Error('floor covers stair void');
+if(upper.rooms.some(r=>!outlineValid(r))||!upper.walls.some(w=>w.heightStart&&w.heightEnd))throw Error('roof profiles missing');
+let wrong=copy(demo);wrong.additionalFloors[0].project.rooms[0].outline=[[0,0],[1,1],[0,1],[1,0]];if(validBuilding(wrong))throw Error('self-intersecting floor accepted');
+let p=copy(rdc),light=p.objects.find(o=>o.type==='spot');light.entity='light.private_test';light.controlEntities=['light.mock'];
+let cfg=cleanConfig({type:'custom:raptor-home-design-multi-test',project:p,bindings:{[light.id]:'light.private_test'},controls:true,additionalFloors:[{floorName:'Autre niveau',project:fresh()}]});
+let base=JSON.stringify(cfg.project),binding=JSON.stringify(cfg.bindings),unrelated=JSON.stringify(cfg.additionalFloors[0]);
+importBuilding(cfg,demo);
+if(JSON.stringify(cfg.project)!==base||JSON.stringify(cfg.bindings)!==binding||!cfg.controls||cfg.type!=='custom:raptor-home-design-multi-test')throw Error('existing RDC / binding / commands modified');
+if(cfg.additionalFloors.length!==2||JSON.stringify(cfg.additionalFloors[1])!==unrelated)throw Error('unrelated floor lost');
+let f=cfg.additionalFloors[0],phone=f.project.objects.find(o=>o.type==='phone_charge'),leak=f.project.objects.find(o=>o.type==='leak_sensor');
+f.bindings[phone.id]='sensor.mock_charge';f.bindings[leak.id]='binary_sensor.mock_water';
+importBuilding(cfg,demo);f=cfg.additionalFloors[0];
+if(cfg.additionalFloors.length!==2||f.bindings[phone.id]!=='sensor.mock_charge')throw Error('floor reimport lost bindings or duplicated level');
+let hs={connected:true,states:{'sensor.mock_charge':{state:'charging'},'binary_sensor.mock_water':{state:'on'}}};
+if(!objectVisual(phone,f,hs).on||objectVisual(phone,{bindings:{}},hs).on||!objectVisual(leak,f,hs).on||actionFor('binary_sensor.mock_water',hs.states['binary_sensor.mock_water'],'off')!==null)throw Error('sensor or charging state invalid');
+if(renderObjectVisible(phone,{})||!renderObjectVisible(phone,{[phone.id]:{on:true}}))throw Error('phone visibility invalid');
+let empty=cleanConfig({project:fresh(false)});importBuilding(empty,demo);if(empty.project.objects.length!==133||empty.additionalFloors.length!==1||!empty.additionalFloors[0].project.rooms[0].outline)throw Error('new full building import failed');
+let card=new RaptorHomeCardMultiTest();card.setConfig(cfg);card.hass={...hs,callService:()=>{throw Error('unexpected HA command')}};card.isConnected=true;card.connectedCallback();card._selectFloor(1);card._draw();if(card._config.floorName!=='Étage mansardé')throw Error('floor navigation');card._selectFloor(0);if(JSON.stringify(card._config.bindings)!==binding)throw Error('RDC bindings changed on navigation');card.disconnectedCallback();
+`,context);assert(drawCount>0);console.log('PASS: identical RDC, private-association preservation, 5 polygons and stair void, rooftop windows, safe multi-floor import, isolated test card, no automatic commands, charging/leak sensors');

@@ -133,3 +133,7 @@ Le double quart tournant intègre un rangement compact à trois façades, ouvert
 Depuis le studio, **Exporter HA fixe** crée les fonds jour/nuit et calques de lumière, écran ou volet pour une vue ou quatre angles successifs. Les PNG locaux sont calculés une seule fois : la carte en mode fixe n'utilise aucun WebGL. Le mode 3D libre est toujours disponible, ainsi que l'affichage des fenêtres fantômes et des murs personnalisés. Les étages se configurent séparément dans Home Assistant. Le catalogue contient 96 modèles originaux. Les photos/GIF importés sont redimensionnés et stockés dans le projet ; les GIF utilisent une image fixe en mode léger. L'exemple public ne contient pas d'identifiants domotiques réels.
 
 Tests du modèle, de la carte simulée, des calques et des étages réussis. Vérification navigateur et Home Assistant réel encore nécessaire. Voir [le guide d'installation et les modes](card/README.md).
+
+## Multi-étages — branche de test
+
+Voir [les étapes de validation et d’installation](TEST-MULTI-ETAGES.md). Ne pas installer sur le tableau de bord principal avant validation.
