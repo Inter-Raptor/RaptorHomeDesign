@@ -134,11 +134,12 @@ Depuis le studio, **Exporter HA fixe** crée les fonds jour/nuit et calques de l
 
 Tests du modèle, de la carte simulée, des calques et des étages réussis. Vérification navigateur et Home Assistant réel encore nécessaire. Voir [le guide d'installation et les modes](card/README.md).
 
-## Multi-étages — appartement du créateur (V4.3)
+## Multi-étages — appartement du créateur (V4.7)
 
 - Le bouton **Exemples → L’appartement du créateur** charge désormais le RDC et l'étage mansardé : mobilier sur mesure, Velux, poutres translucides, escalier, VMC, radiateurs et détecteurs de fuite.
 - Téléchargements : [projet `.raptorhome` multi-étages](examples/appartement-deux-niveaux.raptorhome) · [exemple de carte HA YAML](examples/appartement-createur-HA.yaml) (commandes désactivées par défaut). Le [testeur web](https://inter-raptor.github.io/RaptorHomeDesign/card/preview.html) simule ce même appartement. Les identifiants HA réels de l'exemple sont inclus avec l'accord du créateur pour montrer les associations ; l'éditeur reste en simulation locale. Remplacez-les par vos propres entités sur votre installation. Aucun état en direct, jeton, clé, URL HA privée ni photographie personnelle n'est fourni.
-- Export fixe : quatre orientations et fonds jour/nuit, portes pilotées par les capteurs (pas par une serrure), bulles de fuite, VMC et mouvement du déshumidificateur. Le rendu 3D est facultatif. Les groupes de lumières associés à une même entité et les masques réduits limitent la taille des images ; les fonds et les calques d'objets restent en HD.
+- Quatre luminaires du salon actualisés ; projection laser verte de l’astronaute sur les murs. Les relevés FDM dépendent du relais d’alimentation.
+- Export fixe HD jusqu’à 3200 pixels : quatre orientations et fonds jour/nuit, portes pilotées par les capteurs (pas par une serrure), bulles de fuite, VMC et mouvement du déshumidificateur. Le rendu 3D est facultatif. Les groupes de lumières associés à une même entité et les masques réduits limitent la taille des images ; les fonds et les calques d'objets restent en HD.
 - Le composant hôte ne conserve plus le niveau inactif monté ; les ressources graphiques sont libérées et l'orientation reste mémorisée. Les vues privées peuvent être chargées par niveau depuis un paquet AES-GCM ; le fichier de configuration reste dans Home Assistant et contient la clé. Cette option nécessite un contexte HTTPS. Voir [le guide de validation](TEST-MULTI-ETAGES.md).
 
 L'installation sur le tableau de bord principal doit être validée sur une copie de test.

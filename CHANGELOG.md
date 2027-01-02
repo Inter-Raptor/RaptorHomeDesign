@@ -1,3 +1,10 @@
+## V4.7 — Éclairage et appartement du créateur
+
+- Catalogue enrichi : lampe boule, lampe DIY sur pied, rainure lumineuse et guirlande à cœurs.
+- Projecteur astronaute : petites étoiles vertes sur les parois avec occlusion 3D, sans halo général.
+- Retour d'état des écrans, alimentation FDM associée au relais et masquage de ses lectures lorsqu'il est éteint.
+- Export ZIP HD jusqu'à 3200 pixels et retour automatique au RDC en mode tactile.
+
 ## V4.3 — Appartement du créateur sur deux niveaux
 
 - Exemple actuel, sans décoration de Noël : RDC conservé et étage mansardé complet, catalogue enrichi, navigation unifiée et Velux.

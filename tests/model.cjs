@@ -15,7 +15,7 @@ if(model.objects.length!==18)throw Error('undo failed');history(redoStack,undoSt
 if(model.objects.length!==19)throw Error('redo failed');
 if(!valid(JSON.parse(JSON.stringify(model))))throw Error('serialization failed');
 let invalid=copy(model);invalid.objects[0].w=-1;if(valid(invalid))throw Error('invalid size accepted');
-if(catalog.length!==275)throw Error('catalog count '+catalog.length);
+if(catalog.length!==279)throw Error('catalog count '+catalog.length);
 if(parseEntities('light.salon invalid cover.volet light.salon').join(',')!=='cover.volet,light.salon')throw Error('entity list parsing');
 if(parseEntities('[{"entity_id":"light.test"},{"entity_id":"bad"}]').length!==1)throw Error('entity JSON parsing');
 let bound=copy(model);bound.objects[0].entity='light.salon';if(!valid(bound))throw Error('entity binding invalid');bound.objects[0].entity='<script>';if(valid(bound))throw Error('invalid entity accepted');
@@ -62,7 +62,7 @@ setMode('3d');scene();if(!verts.every(Number.isFinite))throw Error('sill geometr
 if(!valid(savedProject)||!valid(decodePlan(JSON.parse(JSON.stringify(savedProject)))))throw Error("saved example invalid");
 const apt=apartmentDemo();if(!valid(apt)||apt.rooms.length!==8||apt.openings.length!==8||!apt.objects.some(o=>o.entity))throw Error('apartment demo schema/authorized example bindings');
 model=apt;for(const o of apt.openings){const w=walls().find(w=>w.id===o.wallId);if(!w)throw Error('apartment opening wall missing');const l=Math.hypot(w.x2-w.x1,w.z2-w.z1);if(o.t*l<o.width/2||o.t*l+o.width/2>l)throw Error('apartment opening outside wall')}
-if(apt.objects.length!==131||apt.objects.some(o=>o.type==='christmas_tree'||o.texture||o.lockEntity)||JSON.stringify(apt)!==JSON.stringify(savedProject))throw Error('current apartment mismatch or private media/locks');
+if(apt.objects.length!==132||apt.objects.some(o=>o.type==='christmas_tree'||o.texture||o.lockEntity)||JSON.stringify(apt)!==JSON.stringify(savedProject))throw Error('current apartment mismatch or private media/locks');
 if(apt.name!=='L’appartement du créateur'||!apt.objects.some(o=>o.type==='creator_wall')||!apt.objects.some(o=>o.type==='catbridge_creator')||!apt.objects.some(o=>o.type==='cagelight'))throw Error('creator collection demo missing');
 if(!apt.objects.some(o=>o.type==='doublequarterstairs'))throw Error('stairs missing');
 const wallUnit=apt.objects.find(o=>o.type==='creator_wall');if(wallUnit.w!==5.07||wallUnit.h!==2.40)throw Error('V2 dimensions lost');
@@ -89,4 +89,4 @@ let image=obj('picture',1,1);image.texture={frames:[{src:'data:image/png;base64,
 replacePlan(fresh());if(model.rooms.length!==3)throw Error('classic demo lost');
 replacePlan(apt);if(model.name!==apt.name)throw Error('apartment load failed');
 history(undoStack,redoStack);if(model.rooms.length!==3)throw Error('demo undo failed');
-`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 275 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, component colors, ghost mesh, sloped walls, annotations, AI JSON import, demo orientations, magnet-off pointer drag with grid active, clear demo door, wall thickness, camera-dependent cut, permanent slope, sills, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');
+`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 279 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, component colors, ghost mesh, sloped walls, annotations, AI JSON import, demo orientations, magnet-off pointer drag with grid active, clear demo door, wall thickness, camera-dependent cut, permanent slope, sills, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');

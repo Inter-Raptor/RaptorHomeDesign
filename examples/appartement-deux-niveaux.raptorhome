@@ -307,7 +307,9 @@
       "elevation": 0,
       "showMarker": false,
       "cameraVisibility": "wall",
-      "visibilityWallId": "ext-w"
+      "visibilityWallId": "ext-w",
+      "entity": "sensor.compteur_power_ordinateur",
+      "visualThreshold": 65
     },
     {
       "id": "example2-18",
@@ -355,7 +357,9 @@
       "elevation": 1.15,
       "showMarker": false,
       "cameraVisibility": "wall",
-      "visibilityWallId": "ext-w"
+      "visibilityWallId": "ext-w",
+      "entity": "sensor.compteur_power_ordinateur",
+      "visualThreshold": 65
     },
     {
       "id": "v14-new-3",
@@ -578,7 +582,7 @@
       "id": "example2-34",
       "type": "plant_monstera",
       "name": "Monstera",
-      "x": 5.35,
+      "x": 4.83,
       "z": 0.04,
       "w": 0.48,
       "d": 0.48,
@@ -1347,32 +1351,35 @@
     },
     {
       "id": "example2-78",
-      "type": "bulb",
+      "type": "opal_globe",
       "name": "Lampe boule",
-      "x": 5.48,
-      "z": 0.06,
-      "w": 0.18,
-      "d": 0.18,
-      "h": 0.27,
+      "x": 5.78,
+      "z": 0.01,
+      "w": 0.238,
+      "d": 0.238,
+      "h": 0.238,
       "color": "#f5db94",
       "rotation": 0,
-      "elevation": 0.95,
-      "showMarker": false
+      "elevation": 0.94,
+      "showMarker": false,
+      "entity": "light.lampe_boule",
+      "lightRange": 0.94
     },
     {
       "id": "example2-79",
-      "type": "lamp",
-      "name": "Lampe ambiance",
+      "type": "ribbed_lamp",
+      "name": "Lampe DIY 2",
       "x": 7.2,
       "z": 1.26,
-      "w": 0.16,
-      "d": 0.16,
-      "h": 0.34,
+      "w": 0.24,
+      "d": 0.24,
+      "h": 0.48,
       "color": "#e2cb87",
       "rotation": 0,
       "elevation": 0,
       "entity": "light.lampe_diy_2",
-      "showMarker": false
+      "showMarker": false,
+      "lightRange": 0.8
     },
     {
       "id": "example2-80",
@@ -1672,17 +1679,20 @@
     },
     {
       "id": "v14-new-19",
-      "type": "bulb",
-      "name": "Future ampoule RGB salon 1",
-      "x": 5.75,
-      "z": 0.04,
-      "w": 0.12,
-      "d": 0.12,
-      "h": 0.18,
+      "type": "floor_channel",
+      "name": "Lampe Sol",
+      "x": 4.275,
+      "z": 3.8,
+      "w": 1.93,
+      "d": 0.08,
+      "h": 0.018,
       "color": "#f5db94",
       "rotation": 0,
-      "elevation": 0.94,
-      "showMarker": false
+      "elevation": 0.005,
+      "showMarker": false,
+      "entity": "light.lampe_sol",
+      "lightRange": 0.48,
+      "modelVisible": true
     },
     {
       "id": "v14-new-20",
@@ -1842,8 +1852,8 @@
       "id": "v15-ctl-escalier",
       "type": "control_button",
       "name": "Éclairage escalier",
-      "x": 0.76,
-      "z": 6.54,
+      "x": 0.975,
+      "z": 6.425,
       "w": 0.22,
       "d": 0.22,
       "h": 0.06,
@@ -2163,8 +2173,8 @@
       "id": "v15-adult-man",
       "type": "person_man_cozy",
       "name": "Adulte homme",
-      "x": 1.48,
-      "z": 2.97,
+      "x": 1.39,
+      "z": 2.14,
       "w": 0.43,
       "d": 0.33,
       "h": 1.75,
@@ -2188,8 +2198,8 @@
       "id": "v15-adult-woman",
       "type": "person_woman_cozy",
       "name": "Adulte femme",
-      "x": 6.22,
-      "z": 2.6,
+      "x": 5.92,
+      "z": 2.43,
       "w": 0.43,
       "d": 0.32,
       "h": 1.65,
@@ -2213,8 +2223,8 @@
       "id": "v15-child",
       "type": "person_child_cozy",
       "name": "Enfant",
-      "x": 5.08,
-      "z": 2.72,
+      "x": 4.74,
+      "z": 2.4,
       "w": 0.3,
       "d": 0.27,
       "h": 1.08,
@@ -2331,7 +2341,7 @@
       "rotation": 270,
       "color": "#34393b",
       "showMarker": false,
-      "entity": "sensor.neptune_4_plus_printer_state"
+      "entity": "switch.commande_3d_fdm"
     },
     {
       "id": "v167-laser",
@@ -2395,6 +2405,22 @@
       "entity": "sensor.plant3_soil_moisture"
     },
     {
+      "id": "salon-heart",
+      "type": "heart_chain",
+      "name": "Guirlande cœur",
+      "x": 5.55,
+      "z": 0.046,
+      "w": 2.16,
+      "d": 0.03,
+      "h": 0.12,
+      "elevation": 0.735,
+      "rotation": 0,
+      "color": "#fff6e2",
+      "entity": "binary_sensor.guirlande_coeur",
+      "showMarker": false,
+      "lightRange": 0.45
+    },
+    {
       "id": "rdc-leak-sink",
       "name": "Fuite sous évier",
       "type": "leak_sensor",
@@ -2429,7 +2455,7 @@
     {
       "id": "up-stair-light-1",
       "type": "stair_pendant",
-      "name": "Lustre escalier — ampoule 1",
+      "name": "Éclairage escalier",
       "x": 0.33,
       "z": 5.28,
       "w": 0.1,
@@ -2440,7 +2466,8 @@
       "elevation": 4.17,
       "lightRange": 2,
       "sharedFixture": true,
-      "entity": "light.interrupteur_escalier"
+      "entity": "light.interrupteur_escalier",
+      "showMarker": true
     },
     {
       "id": "up-stair-light-2",
@@ -2456,7 +2483,8 @@
       "elevation": 3.9,
       "lightRange": 2,
       "sharedFixture": true,
-      "entity": "light.interrupteur_escalier"
+      "entity": "light.interrupteur_escalier",
+      "showMarker": false
     },
     {
       "id": "up-stair-light-3",
@@ -2473,7 +2501,8 @@
       "lightRange": 2,
       "sharedFixture": true,
       "pendantCanopy": true,
-      "entity": "light.interrupteur_escalier"
+      "entity": "light.interrupteur_escalier",
+      "showMarker": false
     }
   ],
   "wallThickness": {
@@ -2642,6 +2671,7 @@
         {
           "label": "FDM",
           "entity": "sensor.neptune_4_plus_printer_state",
+          "powerEntity": "switch.commande_3d_fdm",
           "value": "",
           "unit": "",
           "when": "nonidle"
@@ -2649,6 +2679,7 @@
         {
           "label": "Avancement",
           "entity": "sensor.neptune_4_plus_progress",
+          "powerEntity": "switch.commande_3d_fdm",
           "value": "",
           "unit": "",
           "when": "progress",
@@ -3900,7 +3931,7 @@
           {
             "id": "up-bath-mirror",
             "type": "lit_mirror",
-            "name": "Bath mirror",
+            "name": "Miroir lumineux",
             "x": 3.97612,
             "z": 5.27017,
             "w": 0.54,
@@ -3914,7 +3945,7 @@
           {
             "id": "up-bath-stars",
             "type": "star_ceiling",
-            "name": "Bath stars",
+            "name": "Ciel étoilé",
             "x": 3.89469,
             "z": 6.40977,
             "w": 1.4,
@@ -3924,12 +3955,13 @@
             "color": "#d1e6ff",
             "elevation": 2.08,
             "lightRange": 1.3,
-            "entity": "light.0x00178801038a5e01"
+            "entity": "light.0x00178801038a5e01",
+            "showMarker": false
           },
           {
             "id": "up-bath-applique",
             "type": "wall_sconce",
-            "name": "Bath applique",
+            "name": "Applique salle de bain",
             "x": 1.95,
             "z": 6.02991,
             "w": 0.15,
@@ -3938,7 +3970,8 @@
             "rotation": 0,
             "color": "#e7d5b9",
             "elevation": 1.68,
-            "entity": "light.interrupteur_sdb"
+            "entity": "light.interrupteur_sdb",
+            "showMarker": false
           },
           {
             "id": "up-north-ramp",
@@ -4193,7 +4226,7 @@
           {
             "id": "up-spot-parent-a",
             "type": "spot",
-            "name": "Spot parent a",
+            "name": "Spots chambre parents",
             "x": 5.06175,
             "z": 2.1227,
             "w": 0.08,
@@ -4210,7 +4243,7 @@
           {
             "id": "up-spot-parent-b",
             "type": "spot",
-            "name": "Spot parent b",
+            "name": "Spot droit chambre parents",
             "x": 6.75804,
             "z": 2.1227,
             "w": 0.08,
@@ -4221,13 +4254,13 @@
             "elevation": 2.18,
             "lightCone": 90,
             "lightRange": 3,
-            "showMarker": true,
+            "showMarker": false,
             "entity": "light.interrupteur_chambre_parent"
           },
           {
             "id": "up-spot-landing",
             "type": "spot",
-            "name": "Spot landing",
+            "name": "Palier",
             "x": 3.7997,
             "z": 4.30694,
             "w": 0.08,
@@ -4238,13 +4271,13 @@
             "elevation": 2.18,
             "lightCone": 90,
             "lightRange": 3,
-            "showMarker": true,
+            "showMarker": false,
             "entity": "light.interrupteur_escalier"
           },
           {
             "id": "up-spot-bath-a",
             "type": "spot",
-            "name": "Spot bath a",
+            "name": "Éclairage salle de bain",
             "x": 4.70892,
             "z": 5.52794,
             "w": 0.08,
@@ -4261,7 +4294,7 @@
           {
             "id": "up-spot-bath-b",
             "type": "spot",
-            "name": "Spot bath b",
+            "name": "Spot salle de bain",
             "x": 3.96255,
             "z": 5.62291,
             "w": 0.08,
@@ -4272,13 +4305,13 @@
             "elevation": 2.17,
             "lightCone": 90,
             "lightRange": 3,
-            "showMarker": true,
+            "showMarker": false,
             "entity": "light.interrupteur_sdb"
           },
           {
             "id": "up-child-light",
             "type": "ceiling",
-            "name": "Child light",
+            "name": "Lumière chambre Maxence",
             "x": 6.40521,
             "z": 5.27017,
             "w": 0.27,
@@ -4292,7 +4325,7 @@
           {
             "id": "up-stair-light-1",
             "type": "stair_pendant",
-            "name": "Lustre escalier — ampoule 1",
+            "name": "Éclairage escalier",
             "x": 0.33,
             "z": 5.28,
             "w": 0.1,
@@ -4303,7 +4336,8 @@
             "elevation": 1.47,
             "lightRange": 2,
             "sharedFixture": true,
-            "entity": "light.interrupteur_escalier"
+            "entity": "light.interrupteur_escalier",
+            "showMarker": true
           },
           {
             "id": "up-stair-light-2",
@@ -4319,7 +4353,8 @@
             "elevation": 1.2,
             "lightRange": 2,
             "sharedFixture": true,
-            "entity": "light.interrupteur_escalier"
+            "entity": "light.interrupteur_escalier",
+            "showMarker": false
           },
           {
             "id": "up-stair-light-3",
@@ -4336,7 +4371,8 @@
             "lightRange": 2,
             "sharedFixture": true,
             "pendantCanopy": true,
-            "entity": "light.interrupteur_escalier"
+            "entity": "light.interrupteur_escalier",
+            "showMarker": false
           },
           {
             "id": "up-beam-south-stair",

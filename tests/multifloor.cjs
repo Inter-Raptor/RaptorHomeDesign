@@ -18,8 +18,8 @@ vm.runInContext(`
 const demo=apartmentMultiDemo(),upper=demo.additionalFloors[0].project;
 if(!validBuilding(building)||!validBuilding(demo)||JSON.stringify(demo)!==JSON.stringify(building))throw Error('building schema or saved example mismatch');
 for(let k of Object.keys(rdc))if(k!=='objects'&&JSON.stringify(rdc[k])!==JSON.stringify(demo[k]))throw Error('RDC properties changed: '+k);
-if(JSON.stringify(rdc.objects)!==JSON.stringify(demo.objects.slice(0,131)))throw Error('RDC objects changed');
-if(demo.objects.length!==136||upper.objects.length!==90||upper.rooms.length!==5||upper.objects.filter(o=>o.type==='roof_window').length!==2)throw Error('wrong upper/RDC counts');
+if(JSON.stringify(rdc.objects)!==JSON.stringify(demo.objects.slice(0,132)))throw Error('RDC objects changed');
+if(demo.objects.length!==137||upper.objects.length!==90||upper.rooms.length!==5||upper.objects.filter(o=>o.type==='roof_window').length!==2)throw Error('wrong upper/RDC counts');
 for(let p of [demo,upper])for(let o of p.objects)if(o.texture||o.lockEntity||o.entity&&!/^[a-z][a-z0-9_]*\\.[a-z0-9_]+$/.test(o.entity))throw Error('personal media or invalid entity embedded');
 if(demo.objects.find(o=>o.id==='v15-front-door')?.entity!=='binary_sensor.porte_entree_contact'||demo.objects.filter(o=>o.type==='leak_sensor'&&o.entity&&o.modelVisible===false).length!==2||upper.objects.filter(o=>o.entity).length!==28)throw Error('authorized example associations missing');
 if(upper.rooms.some(r=>roomContains(r,.6,6.65)))throw Error('floor covers stair void');
@@ -38,7 +38,7 @@ if(cfg.additionalFloors.length!==2||f.bindings[phone.id]!=='sensor.mock_charge')
 let hs={connected:true,states:{'sensor.mock_charge':{state:'charging'},'binary_sensor.mock_water':{state:'on'}}};
 if(!objectVisual(phone,f,hs).on||objectVisual(phone,{bindings:{}},hs).on||!objectVisual(leak,f,hs).on||actionFor('binary_sensor.mock_water',hs.states['binary_sensor.mock_water'],'off')!==null)throw Error('sensor or charging state invalid');
 if(renderObjectVisible(phone,{})||!renderObjectVisible(phone,{[phone.id]:{on:true}}))throw Error('phone visibility invalid');
-let empty=cleanConfig({project:fresh(false)});importBuilding(empty,demo);if(empty.project.objects.length!==136||empty.additionalFloors.length!==1||!empty.additionalFloors[0].project.rooms[0].outline)throw Error('new full building import failed');
+let empty=cleanConfig({project:fresh(false)});importBuilding(empty,demo);if(empty.project.objects.length!==137||empty.additionalFloors.length!==1||!empty.additionalFloors[0].project.rooms[0].outline)throw Error('new full building import failed');
 let shared=empty.project.objects.find(o=>o.sharedFixture),upperShared=empty.additionalFloors[0].project.objects.find(o=>o.id===shared.id);
 if(!upperShared?.sharedFixture||Math.abs(shared.elevation-upperShared.elevation-2.7)>1e-8)throw Error('shared stair fixture elevations');
 setFloorBinding(empty,empty.additionalFloors[0],upperShared,'light.mock_stair');
